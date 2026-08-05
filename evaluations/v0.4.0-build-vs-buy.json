@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "groot-build-vs-buy/0.4.0",
+  "classification": "architecture-assessment-not-benchmark",
+  "asOf": "2026-08-05",
+  "scope": "Synthetic GROOT portfolio scenarios; no live-enterprise Palantir pilot",
+  "officialSources": [
+    {
+      "sourceId": "PALANTIR-ONTOLOGY",
+      "title": "Palantir Ontology overview",
+      "url": "https://www.palantir.com/docs/foundry/ontology/overview"
+    },
+    {
+      "sourceId": "PALANTIR-DATA-CONNECTION",
+      "title": "Palantir Data Connection overview",
+      "url": "https://www.palantir.com/docs/foundry/data-connection/overview"
+    },
+    {
+      "sourceId": "PALANTIR-AIP-LOGIC",
+      "title": "Palantir AIP Logic overview",
+      "url": "https://www.palantir.com/docs/foundry/logic"
+    },
+    {
+      "sourceId": "PALANTIR-AIP-EVALS",
+      "title": "Palantir AIP Evals overview",
+      "url": "https://www.palantir.com/docs/foundry/aip-evals/overview"
+    },
+    {
+      "sourceId": "PALANTIR-MARKINGS",
+      "title": "Palantir security markings",
+      "url": "https://www.palantir.com/docs/foundry/security/markings"
+    },
+    {
+      "sourceId": "PALANTIR-AGENTS",
+      "title": "Palantir Agents overview",
+      "url": "https://www.palantir.com/docs/foundry/agents/overview"
+    },
+    {
+      "sourceId": "PALANTIR-COMPUTE",
+      "title": "Palantir resource usage types",
+      "url": "https://www.palantir.com/docs/foundry/resource-management/usage-types"
+    }
+  ],
+  "evidenceStatus": {
+    "grootSyntheticRegression": "measured",
+    "grootLocalLlmLatency": "measured",
+    "palantirPublishedCapabilities": "official-documentation",
+    "palantirCommercialQuote": "not-obtained",
+    "palantirPilotOnGrootScenario": "unrun",
+    "enterpriseSecurityAssessment": "unrun",
+    "productionOperatingCost": "estimate-only"
+  },
+  "tcoAssumptions": {
+    "currencyModel": "not-calculated-without-vendor-quote",
+    "inHouseStaffingFteEstimate": {
+      "semanticEngineering": 1.0,
+      "dataPlatformEngineering": 1.0,
+      "mlAgentEngineering": 0.5,
+      "operationsAndSecurity": 0.5
+    },
+    "existingHardwareAssumption": "M5 Max development workstation is sunk portfolio hardware, not a production hosting estimate.",
+    "excludedUntilMeasured": [
+      "Palantir subscription and services quote",
+      "production cloud compute and storage",
+      "enterprise source connector implementation",
+      "24x7 support and compliance operations",
+      "migration and change-management labor"
+    ]
+  },
+  "dimensions": [
+    {
+      "dimension": "semantic-governance-fit",
+      "weight": 0.2,
+      "scores": {
+        "groot": 5,
+        "palantir": 4,
+        "hybrid": 5
+      },
+      "basis": "estimate",
+      "note": "GROOT is purpose-built around TypeDB identity, evidence and authority contracts; Palantir documents a broad operational Ontology."
+    },
+    {
+      "dimension": "data-integration-breadth",
+      "weight": 0.15,
+      "scores": {
+        "groot": 2,
+        "palantir": 5,
+        "hybrid": 4
+      },
+      "basis": "official-documentation-and-estimate",
+      "note": "Foundry documents a broad connector framework; GROOT currently has only local synthetic adapters."
+    },
+    {
+      "dimension": "ai-workflow-and-evaluation",
+      "weight": 0.15,
+      "scores": {
+        "groot": 3,
+        "palantir": 5,
+        "hybrid": 4
+      },
+      "basis": "official-documentation-and-local-measurement",
+      "note": "GROOT has locked local gates; Palantir documents integrated AIP Logic and AIP Evals."
+    },
+    {
+      "dimension": "control-and-portability",
+      "weight": 0.15,
+      "scores": {
+        "groot": 5,
+        "palantir": 2,
+        "hybrid": 3
+      },
+      "basis": "estimate",
+      "note": "GROOT source, model serving and storage contracts are locally controlled; commercial portability requires contract review."
+    },
+    {
+      "dimension": "time-to-enterprise-production",
+      "weight": 0.15,
+      "scores": {
+        "groot": 2,
+        "palantir": 4,
+        "hybrid": 3
+      },
+      "basis": "estimate-unvalidated-by-pilot",
+      "note": "Palantir presents integrated production capabilities, but no GROOT-scenario pilot has been run."
+    },
+    {
+      "dimension": "operations-security-and-support",
+      "weight": 0.1,
+      "scores": {
+        "groot": 1,
+        "palantir": 5,
+        "hybrid": 3
+      },
+      "basis": "official-documentation-and-estimate",
+      "note": "Palantir documents platform security controls; GROOT has policy contracts but no production operations organization."
+    },
+    {
+      "dimension": "commercial-cost-transparency",
+      "weight": 0.1,
+      "scores": {
+        "groot": 4,
+        "palantir": 1,
+        "hybrid": 2
+      },
+      "basis": "estimate-with-missing-vendor-quote",
+      "note": "No vendor quote is available, so this score is uncertainty rather than a claim that either option is cheaper."
+    }
+  ],
+  "expectedWeightedScores": {
+    "groot": 3.3,
+    "palantir": 3.8,
+    "hybrid": 3.6
+  },
+  "recommendation": {
+    "status": "conditional-no-universal-winner",
+    "grootPreferredWhen": [
+      "The target remains a narrow evidence-governance use case rather than an enterprise data platform replacement.",
+      "Canonical identity and falsifiable causal evidence require custom semantics controlled in-house.",
+      "The organization can staff semantic, data, ML-agent, operations and security ownership.",
+      "Connector count and production service-level requirements remain bounded."
+    ],
+    "palantirPreferredWhen": [
+      "Broad enterprise connectivity, integrated applications, security administration and vendor support dominate custom semantic control.",
+      "A paid pilot demonstrates the locked GROOT competency questions with acceptable provenance and action governance.",
+      "A commercial quote and measured operating model are acceptable to the organization."
+    ],
+    "hybridPreferredWhen": [
+      "GROOT retains governed TypeDB meaning and evidence contracts while Foundry supplies integration, applications or operational workflows.",
+      "The ownership and replay boundary can be proven without creating competing semantic authorities."
+    ],
+    "requiredNextEvidence": [
+      "Obtain a scoped commercial quote.",
+      "Run the same locked v0.3 and v0.4 scenarios in a vendor pilot.",
+      "Measure connector delivery effort, action governance, replay fidelity and operating cost.",
+      "Complete enterprise security, privacy and exit-portability review."
+    ]
+  }
+}

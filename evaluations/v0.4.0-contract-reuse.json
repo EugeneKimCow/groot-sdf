@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "groot-contract-reuse-evaluation/0.4.0",
+  "scenarioId": "RND-2026-014-H2-REINTRODUCTION",
+  "classification": "synthetic",
+  "requiredContractFamilies": [
+    {
+      "contract": "canonical-identity",
+      "status": "reused",
+      "evidence": "ITM-100702 is deterministically resolved to MDS-MAT-0007 and FC-PV905H from the received item master.",
+      "implementation": "src/groot/rd.py"
+    },
+    {
+      "contract": "evidence-provenance",
+      "status": "reused",
+      "evidence": "Every R&D decision input is materialized as the existing EvidenceReference with its received source SHA-256.",
+      "implementation": "src/groot/contracts.py"
+    },
+    {
+      "contract": "norm-boundary",
+      "status": "reused",
+      "evidence": "SPEC-HT-01 v3 remains a validated requirement and cannot become an active authorization without a signature.",
+      "implementation": "src/groot/contracts.py"
+    },
+    {
+      "contract": "authority-boundary",
+      "status": "reused",
+      "evidence": "The proposed material change is represented by DecisionEnvelope as approval-required and cannot execute autonomously.",
+      "implementation": "src/groot/rd.py"
+    },
+    {
+      "contract": "immutable-replay",
+      "status": "reused",
+      "evidence": "The v0.4 manifest binds scenario input, golden CQ-11, and the received legacy manifest by SHA-256.",
+      "implementation": "scenarios/v0.4.0/manifest.json"
+    }
+  ],
+  "newCapabilities": [
+    {
+      "capability": "cross-design-condition-risk-matcher",
+      "implementation": "src/groot/rd.py"
+    },
+    {
+      "capability": "reproducible-sparse-document-vector",
+      "implementation": "src/groot/retrieval.py"
+    }
+  ],
+  "metrics": {
+    "requiredContractFamilies": 5,
+    "reusedRequiredContractFamilies": 5,
+    "requiredContractReuseRate": 1.0,
+    "totalEvaluatedCapabilities": 7,
+    "reusedCapabilities": 5,
+    "newCapabilities": 2,
+    "overallReuseRate": 0.714286
+  }
+}

@@ -1,9 +1,11 @@
 # Initial Competency Questions
 
-These questions define the first ontology contract. CQ-01, CQ-06, and CQ-07 now have
-locked v0.2 answers in `tests/gold/v0.2.0-competency-answers.json`; the remaining
-answers arrive with their scenario releases. Changing a locked expected answer
-requires an ADR and version bump.
+These questions define the first ontology contract. CQ-01, CQ-06, and CQ-07 have
+locked v0.2 answers in `tests/gold/v0.2.0-competency-answers.json`. CQ-02 through
+CQ-05, CQ-08 through CQ-10, and CQ-12 have a locked synthetic v0.3 baseline in
+`tests/gold/v0.3.0-sop-rca-evaluation.json`. CQ-11 has a locked synthetic v0.4
+answer in `tests/gold/v0.4.0-rd-change-risk.json`.
+Changing a locked expected answer requires an ADR and version bump.
 
 | ID | Question | Required planes |
 |---|---|---|
@@ -27,3 +29,5 @@ requires an ADR and version bump.
 - A stale AAS technical-property value must not silently override an approved internal specification.
 - A Neo4j path must not be labeled a root cause without an explicit causal assessment.
 - An LLM-generated write query must not execute through the read-only query path.
+- A historical condition match across different designs must not be promoted to a
+  causal conclusion or an autonomous engineering change.

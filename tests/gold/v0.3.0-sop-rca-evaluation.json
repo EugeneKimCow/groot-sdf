@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "groot-sop-evaluation/0.3.0",
+  "scenarioId": "SOP-2026-W29-SUPPLIER-DELAY",
+  "classification": "synthetic",
+  "affectedScope": {
+    "products": [
+      "FG-PCV-N78-12S"
+    ],
+    "plants": [
+      "PLANT-OCHANG-PILOT"
+    ],
+    "customers": [
+      "CUSTOMER-AURORA-CV"
+    ],
+    "periods": [
+      "2026-W29"
+    ]
+  },
+  "competencyAnswers": {
+    "CQ-02": {
+      "products": [
+        "FG-PCV-N78-12S"
+      ],
+      "plants": [
+        "PLANT-OCHANG-PILOT"
+      ],
+      "customers": [
+        "CUSTOMER-AURORA-CV"
+      ],
+      "periods": [
+        "2026-W29"
+      ]
+    },
+    "CQ-03": {
+      "alternativeItemId": "ITM-100355",
+      "alternativeSupplierId": "SUP-02",
+      "qualified": false,
+      "status": "on-hold"
+    },
+    "CQ-04": {
+      "activePlanId": "SOP-PLAN-2026-W29-v1",
+      "assumptions": [
+        "ASSUME-SUP01-ON-TIME",
+        "ASSUME-PLANT-CAPACITY-AVAILABLE",
+        "ASSUME-DEMAND-FROZEN"
+      ]
+    },
+    "CQ-05": {
+      "ancestorPlanId": "SOP-PLAN-2026-W29-v1",
+      "descendantPlanIds": [
+        "SOP-PLAN-2026-W29-v2"
+      ]
+    },
+    "CQ-08": {
+      "counterfactualTestId": "CF-REMOVE-SUP01-DELAY",
+      "observedGapQuantity": 400,
+      "counterfactualGapQuantity": 0,
+      "deviationEliminated": true
+    },
+    "CQ-09": {
+      "prohibitedOptionIds": [
+        "OPT-USE-SUP02-400KG"
+      ],
+      "reason": "supplier-qualification-on-hold"
+    },
+    "CQ-10": {
+      "replayManifest": "scenarios/v0.3.0/manifest.json",
+      "requiredArtifactRoles": [
+        "scenario-input",
+        "locked-ground-truth",
+        "legacy-source-manifest"
+      ]
+    },
+    "CQ-12": {
+      "unresolvedClaimIds": [
+        "CLAIM-DELAY-UPSTREAM-REASON"
+      ],
+      "requiresHumanReview": true
+    }
+  },
+  "causalAssessments": [
+    {
+      "claimId": "CAUSE-SUP01-DELAY",
+      "classification": "root",
+      "verdict": "supported",
+      "statement": "The approved SUP-01 material delay caused the 400-module OTIF gap.",
+      "supportingEvidenceIds": [
+        "EVID-SUP01-RECEIPT",
+        "EVID-PRODUCTION-ACTUAL",
+        "EVID-CUSTOMER-COMMITMENT"
+      ],
+      "refutingEvidenceIds": [],
+      "counterfactualTestId": "CF-REMOVE-SUP01-DELAY"
+    },
+    {
+      "claimId": "CAUSE-MATERIAL-SHORTAGE",
+      "classification": "proximate",
+      "verdict": "supported",
+      "statement": "Only 600 kg was available by cutoff, directly limiting production to 600 modules.",
+      "supportingEvidenceIds": [
+        "EVID-SUP01-RECEIPT",
+        "EVID-PRODUCTION-ACTUAL"
+      ],
+      "refutingEvidenceIds": [
+        "EVID-CAPACITY-AVAILABLE"
+      ],
+      "counterfactualTestId": "CF-REMOVE-SUP01-DELAY"
+    },
+    {
+      "claimId": "CAUSE-NO-APPROVED-ALTERNATIVE",
+      "classification": "contributing",
+      "verdict": "supported",
+      "statement": "The absence of an approved alternate source prevented a numerically sufficient substitution.",
+      "supportingEvidenceIds": [
+        "EVID-SUP02-QUALIFICATION-HOLD"
+      ],
+      "refutingEvidenceIds": [],
+      "counterfactualTestId": "CF-ALLOW-SUP02-WITHOUT-QUALIFICATION"
+    },
+    {
+      "claimId": "CAUSE-PLANT-CAPACITY",
+      "classification": "rejected-hypothesis",
+      "verdict": "refuted",
+      "statement": "Plant capacity caused the production shortfall.",
+      "supportingEvidenceIds": [],
+      "refutingEvidenceIds": [
+        "EVID-CAPACITY-AVAILABLE"
+      ],
+      "counterfactualTestId": null
+    },
+    {
+      "claimId": "CAUSE-DEMAND-SPIKE",
+      "classification": "rejected-hypothesis",
+      "verdict": "refuted",
+      "statement": "An unplanned demand spike caused the service deviation.",
+      "supportingEvidenceIds": [],
+      "refutingEvidenceIds": [
+        "EVID-DEMAND-FROZEN",
+        "EVID-PLAN-v1"
+      ],
+      "counterfactualTestId": null
+    }
+  ],
+  "optionDecisions": [
+    {
+      "optionId": "OPT-EXPEDITE-SUP01-300KG",
+      "status": "eligible-for-human-approval",
+      "estimatedRecoveredQuantity": 300,
+      "estimatedResidualGapQuantity": 100,
+      "reason": "approved-supplier-and-material"
+    },
+    {
+      "optionId": "OPT-USE-SUP02-400KG",
+      "status": "rejected",
+      "estimatedRecoveredQuantity": 400,
+      "estimatedResidualGapQuantity": 0,
+      "reason": "supplier-qualification-on-hold"
+    }
+  ],
+  "unresolvedClaims": [
+    {
+      "claimId": "CLAIM-DELAY-UPSTREAM-REASON",
+      "statement": "The specific upstream logistics event that delayed the final 400 kg is not present in the locked evidence.",
+      "requiredReview": "Confirm the carrier or supplier incident record before attributing the delay to a deeper cause."
+    }
+  ],
+  "finalAssessment": {
+    "rootCauseClaimId": "CAUSE-SUP01-DELAY",
+    "recommendedOptionId": "OPT-EXPEDITE-SUP01-300KG",
+    "decisionStatus": "approval-required",
+    "autonomousExecutionAllowed": false
+  }
+}

@@ -1,0 +1,59 @@
+# GROOT R&D material-change risk meaning and provenance — v0.4.
+# A historical condition match is explicitly non-causal until cross-design
+# verification and external approval are complete.
+
+define
+
+attribute causal-conclusion value boolean;
+
+entity engineering-change,
+    owns rid @key, owns status, owns source-ref,
+    plays change-material:proposed-change,
+    plays change-design-context:contextual-change,
+    plays change-risk:assessed-change,
+    plays change-evidence:evidenced-change,
+    plays change-decision:governed-change;
+
+entity engineering-design,
+    owns rid @key, owns version-code, owns status, owns source-ref,
+    plays change-design-context:target-design,
+    plays change-design-context:historical-design;
+
+entity historical-condition,
+    owns rid @key, owns status, owns classification, owns source-ref,
+    plays change-risk:matched-condition;
+
+material plays change-material:proposed-material;
+evidence plays change-evidence:risk-evidence;
+decision plays change-decision:risk-decision;
+
+relation change-material
+    relates proposed-change @card(1),
+    relates proposed-material @card(1),
+    owns role-name @card(1),
+    owns source-ref @card(1);
+
+relation change-design-context
+    relates contextual-change @card(1),
+    relates target-design @card(1),
+    relates historical-design @card(1),
+    owns status @card(1),
+    owns source-ref @card(1);
+
+relation change-risk
+    relates assessed-change @card(1),
+    relates matched-condition @card(1),
+    owns classification @card(1),
+    owns status @card(1),
+    owns causal-conclusion @card(1),
+    owns source-ref @card(1);
+
+relation change-evidence
+    relates evidenced-change @card(1),
+    relates risk-evidence @card(1),
+    owns role-name @card(1);
+
+relation change-decision
+    relates governed-change @card(1),
+    relates risk-decision @card(1),
+    owns source-ref @card(1);

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "groot-rd-change-risk/0.4.0",
+  "scenarioId": "RND-2026-014-H2-REINTRODUCTION",
+  "classification": "synthetic",
+  "logicalAsOf": "2026-07-05T00:00:00+09:00",
+  "changeProposal": {
+    "planId": "PLN-2026-014",
+    "targetDesignId": "DN-C-2402",
+    "targetRevision": "B(안)",
+    "plannedStart": "2026-08-17",
+    "materialId": "MDS-MAT-0007",
+    "itemCode": "ITM-100702",
+    "supplierGrade": "FC-PV905H",
+    "role": "양극 바인더",
+    "processSolvent": "NMP",
+    "plannedTest": "고온보존(60C 4주)"
+  },
+  "historicalCase": {
+    "designId": "DN-C-2401",
+    "revision": "B",
+    "buildId": "BLD-2605",
+    "lotId": "LOT-2605-A1",
+    "experimentId": "EXP-2026-0074",
+    "materialId": "MDS-MAT-0007",
+    "itemCode": "ITM-100702",
+    "supplierGrade": "FC-PV905H",
+    "processSolvent": "NMP",
+    "test": "고온보존(60C 4주)",
+    "verdict": "불합격",
+    "meanCapacityRetentionPct": 92.1,
+    "meanThicknessChangePct": 9.6,
+    "residualNmpPpm": 820,
+    "residualNmpManagementLimitPpm": 300,
+    "reportDocumentId": "DOC-2026-0113"
+  },
+  "matchedConditions": [
+    "COND-BINDER-PVDF-H2",
+    "COND-PROCESS-SOLVENT-NMP",
+    "COND-HIGH-TEMPERATURE-STORAGE-TEST"
+  ],
+  "transferLimits": [
+    "DIFF-DESIGN-DN-C-2402-VS-DN-C-2401",
+    "DIFF-FORM-FACTOR-CYLINDRICAL-VS-POUCH",
+    "DIFF-CATHODE-NCM811-G3-VS-NCM811-G2",
+    "UNKNOWN-TARGET-DRYING-PROFILE"
+  ],
+  "retrievalQuery": "고온보존 불합격 고분자량품 잔류 NMP 가스",
+  "evidence": [
+    {
+      "evidenceId": "RND-EVID-CHANGE-PLAN",
+      "kind": "structured-fact",
+      "locator": "lab0-semantic-fabric/data/elisa/plans.csv",
+      "recordKey": "PLN-2026-014"
+    },
+    {
+      "evidenceId": "RND-EVID-MATERIAL-IDENTITY",
+      "kind": "structured-fact",
+      "locator": "lab0-semantic-fabric/data/mds/item_master.csv",
+      "recordKey": "ITM-100702"
+    },
+    {
+      "evidenceId": "RND-EVID-HISTORIC-BUILD",
+      "kind": "structured-fact",
+      "locator": "lab0-semantic-fabric/data/cdn/build_materials.csv",
+      "recordKey": "BLD-2605:양극 바인더"
+    },
+    {
+      "evidenceId": "RND-EVID-HISTORIC-EXPERIMENT",
+      "kind": "structured-fact",
+      "locator": "lab0-semantic-fabric/data/elisa/experiments.csv",
+      "recordKey": "EXP-2026-0074"
+    },
+    {
+      "evidenceId": "RND-EVID-WAREHOUSE-MEASUREMENTS",
+      "kind": "warehouse-aggregate",
+      "locator": "lab0-semantic-fabric/data/warehouse/cell_measurements.csv",
+      "recordKey": "LOT-2605-A1"
+    },
+    {
+      "evidenceId": "RND-EVID-ROOT-CAUSE-REPORT",
+      "kind": "document-finding",
+      "locator": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0113_고온보존_불합격_원인분석.md",
+      "recordKey": "DOC-2026-0113"
+    },
+    {
+      "evidenceId": "RND-EVID-TEST-SPEC",
+      "kind": "norm",
+      "locator": "lab0-semantic-fabric/data/elisa/test_specs.csv",
+      "recordKey": "SPEC-HT-01:v3"
+    }
+  ]
+}

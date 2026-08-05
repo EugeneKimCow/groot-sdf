@@ -1,0 +1,23 @@
+{
+  "manifestVersion": "groot-replay-manifest/0.3.0",
+  "scenarioId": "SOP-2026-W29-SUPPLIER-DELAY",
+  "classification": "synthetic",
+  "logicalAsOf": "2026-07-17T09:00:00+09:00",
+  "artifacts": [
+    {
+      "role": "scenario-input",
+      "path": "scenarios/v0.3.0/supplier-delay.json",
+      "sha256": "cb7b1314a7dcf6f005948b7337cb98def2c737d75a15198eb38c0c8f7193d7f3"
+    },
+    {
+      "role": "locked-ground-truth",
+      "path": "tests/gold/v0.3.0-sop-rca-evaluation.json",
+      "sha256": "6c06c0017b69a190bb1cd797a05a88150e52e1675df57e3f46948b581c15b104"
+    },
+    {
+      "role": "legacy-source-manifest",
+      "path": "sources/raw/legacy/git-lges-2026/manifest.json",
+      "sha256": "561aeca265139e3bc4c8518cada496d45d200d64bfb366c065c9194b29cf26fc"
+    }
+  ]
+}

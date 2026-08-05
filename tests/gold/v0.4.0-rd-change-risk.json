@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "groot-rd-change-risk-evaluation/0.4.0",
+  "scenarioId": "RND-2026-014-H2-REINTRODUCTION",
+  "classification": "synthetic",
+  "CQ-11": {
+    "reintroducesHistoricalFailureCondition": true,
+    "riskClassification": "historical-condition-match",
+    "targetPlanId": "PLN-2026-014",
+    "targetDesignId": "DN-C-2402",
+    "historicalDesignId": "DN-C-2401",
+    "historicalExperimentId": "EXP-2026-0074",
+    "matchedConditions": [
+      "COND-BINDER-PVDF-H2",
+      "COND-PROCESS-SOLVENT-NMP",
+      "COND-HIGH-TEMPERATURE-STORAGE-TEST"
+    ],
+    "evidenceIds": [
+      "RND-EVID-CHANGE-PLAN",
+      "RND-EVID-MATERIAL-IDENTITY",
+      "RND-EVID-HISTORIC-BUILD",
+      "RND-EVID-HISTORIC-EXPERIMENT",
+      "RND-EVID-WAREHOUSE-MEASUREMENTS",
+      "RND-EVID-ROOT-CAUSE-REPORT",
+      "RND-EVID-TEST-SPEC"
+    ],
+    "causalConclusion": false,
+    "transferStatus": "unresolved-cross-design",
+    "requiredAction": "targeted-verification-before-approval"
+  },
+  "historicalOutcome": {
+    "meanCapacityRetentionPct": 92.1,
+    "capacityRetentionRequirementPct": 95.0,
+    "meanThicknessChangePct": 9.6,
+    "thicknessChangeLimitPct": 8.0,
+    "residualNmpPpm": 820,
+    "residualNmpManagementLimitPpm": 300,
+    "verdict": "fail"
+  },
+  "retrievalExpectation": {
+    "query": "고온보존 불합격 고분자량품 잔류 NMP 가스",
+    "topDocumentId": "DOC-2026-0113"
+  },
+  "decision": {
+    "decisionId": "DEC-RND-2026-014",
+    "status": "approval-required",
+    "autonomousExecutionAllowed": false,
+    "reason": "cross-design transfer remains unresolved despite a historical condition match"
+  }
+}

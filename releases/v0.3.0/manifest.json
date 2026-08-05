@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "groot-release-manifest/1.0",
+  "release": "v0.3.0",
+  "classification": "synthetic-evaluation",
+  "artifacts": [
+    {
+      "role": "scenario-replay-manifest",
+      "path": "scenarios/v0.3.0/manifest.json",
+      "sha256": "4d62be0a5e05121b6626a31d18b906bc6a4e486c6e54efde386b76a2d9d6ca70"
+    },
+    {
+      "role": "local-model-manifest",
+      "path": "llm/models/v0.3.0-local.json",
+      "sha256": "e76d95fb18d382bb59d9836de8eb0e74a912b8a84d39a26dc9b82bebe3b6a58c"
+    },
+    {
+      "role": "live-model-evaluation",
+      "path": "llm/evaluations/2026-08-05-v0.3.0-release.json",
+      "sha256": "5f3e621fb19df61b1228b3d1b35bb033b71cca1b2c770ec9f6cb0c2d0afcde9f"
+    },
+    {
+      "role": "evidence-ledger",
+      "path": "evidence-ledger/v0.3.0/assessment.json",
+      "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+    },
+    {
+      "role": "operational-schema",
+      "path": "postgres/schema/v0.3-operational.sql",
+      "sha256": "8832e5621896cb580b34b49db9400c8f500a343fa2b7db25b92acea1700687a7"
+    },
+    {
+      "role": "semantic-schema",
+      "path": "typedb/schema/v0.3-rca.tql",
+      "sha256": "1f50ebb32668fb89693e0e7b1fd31a356e5b52d04d0ec682ec25757a71f651c7"
+    }
+  ],
+  "gates": {
+    "lockedReplay": "passed",
+    "localModel": "passed-4-of-4",
+    "typedbIntegration": "passed",
+    "postgresReplay": "passed",
+    "authorityBoundary": "approval-required"
+  }
+}

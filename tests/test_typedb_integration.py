@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from hashlib import sha256
 import os
 from pathlib import Path
 import subprocess
@@ -25,6 +26,10 @@ from groot.query_safety import (
 )
 from groot.typedb_norms import NormActivationRepository
 from groot.typedb_aas import AasTypeDBRepository
+from groot.scenario import load_locked_scenario
+from groot.typedb_rca import SopTypeDBRepository
+from groot.rd import load_rd_scenario
+from groot.typedb_rd import RdTypeDBRepository
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +82,16 @@ class TypeDBSchemaIntegrationTests(unittest.TestCase):
         finally:
             if tx.is_open():
                 tx.close()
+
+        document = AasPackageValidator(
+            PROJECT_ROOT / "aas/schema/aas-v3.2.0.json"
+        ).load_and_validate(
+            PROJECT_ROOT / "aas/packages/v0.2.0/supplier-cell-material.aasx"
+        )
+        cls.aas_batch = AasMapper(
+            PROJECT_ROOT / "aas/mappings/v0.2.0.json"
+        ).map(document)
+        AasTypeDBRepository(cls.driver, cls.database).ingest(cls.aas_batch)
 
     @classmethod
     def _clean_database(cls) -> None:
@@ -205,13 +220,7 @@ class TypeDBSchemaIntegrationTests(unittest.TestCase):
         self.assertEqual({rid for (rid,) in rows}, {"PLAN-002", "PLAN-003"})
 
     def test_v0_2_aas_grounding_preserves_provenance_and_resolution(self) -> None:
-        document = AasPackageValidator(
-            PROJECT_ROOT / "aas/schema/aas-v3.2.0.json"
-        ).load_and_validate(
-            PROJECT_ROOT / "aas/packages/v0.2.0/supplier-cell-material.aasx"
-        )
-        batch = AasMapper(PROJECT_ROOT / "aas/mappings/v0.2.0.json").map(document)
-        AasTypeDBRepository(self.driver, self.database).ingest(batch)
+        batch = self.aas_batch
 
         identities = self._query_values(
             """
@@ -309,6 +318,127 @@ class TypeDBSchemaIntegrationTests(unittest.TestCase):
         self.assertEqual(len(unresolved), 1)
         self.assertTrue(set(unresolved).isdisjoint(grounded_ids))
 
+    def test_v0_3_rca_scope_lineage_evidence_and_counterfactual_are_queryable(self) -> None:
+        package = load_locked_scenario(PROJECT_ROOT)
+        manifest = PROJECT_ROOT / "scenarios/v0.3.0/manifest.json"
+        SopTypeDBRepository(self.driver, self.database).ingest(
+            package,
+            scenario_manifest_sha256=sha256(manifest.read_bytes()).hexdigest(),
+            ledger_fingerprint="d" * 64,
+        )
+
+        scope = self._query_values(
+            """
+            match
+              $deviation isa deviation, has rid "DEV-OTIF-2026-W29-001";
+              $scope isa deviation-scope,
+                links (
+                  scoped-deviation: $deviation,
+                  affected-product: $product,
+                  affected-plant: $plant,
+                  affected-customer: $customer
+                ),
+                has period-code $period;
+              $product has rid $product_id;
+              $plant has rid $plant_id;
+              $customer has rid $customer_id;
+            select $product_id, $plant_id, $customer_id, $period;
+            """,
+            "product_id",
+            "plant_id",
+            "customer_id",
+            "period",
+        )
+        self.assertEqual(
+            scope,
+            [
+                (
+                    "FG-PCV-N78-12S",
+                    "PLANT-OCHANG-PILOT",
+                    "CUSTOMER-AURORA-CV",
+                    "2026-W29",
+                )
+            ],
+        )
+
+        descendants = self._query_values(
+            """
+            match
+              $root isa plan, has rid "SOP-PLAN-2026-W29-v1";
+              let $successor in plan-successors($root);
+              $successor has rid $successor_id;
+            select $successor_id;
+            """,
+            "successor_id",
+        )
+        self.assertEqual(descendants, [("SOP-PLAN-2026-W29-v2",)])
+
+        reviewed_root = self._query_values(
+            """
+            match
+              $assessment isa causal-assessment,
+                links (
+                  assessed-deviation: $deviation,
+                  assessed-hypothesis: $hypothesis,
+                  tested-counterfactual: $counterfactual
+                ),
+                has classification "root",
+                has status "supported";
+              $deviation has rid $deviation_id;
+              $hypothesis has rid $claim_id;
+              $counterfactual has rid $test_id;
+            select $deviation_id, $claim_id, $test_id;
+            """,
+            "deviation_id",
+            "claim_id",
+            "test_id",
+        )
+        self.assertEqual(
+            reviewed_root,
+            [
+                (
+                    "DEV-OTIF-2026-W29-001",
+                    "CAUSE-SUP01-DELAY",
+                    "CF-REMOVE-SUP01-DELAY",
+                )
+            ],
+        )
+
+        root_evidence = self._query_values(
+            """
+            match
+              $hypothesis isa causal-hypothesis,
+                has rid "CAUSE-SUP01-DELAY";
+              $link isa hypothesis-evidence,
+                links (
+                  evidenced-hypothesis: $hypothesis,
+                  cited-evidence: $evidence
+                ),
+                has role-name "supporting";
+              $evidence has rid $evidence_id, has evidence-kind $kind;
+            select $evidence_id, $kind;
+            """,
+            "evidence_id",
+            "kind",
+        )
+        self.assertEqual(len(root_evidence), 3)
+        self.assertNotIn("graph-dependency", {kind for _, kind in root_evidence})
+
+        unresolved = self._query_values(
+            """
+            match
+              $hypothesis isa causal-hypothesis,
+                has status "refuted",
+                has rid $claim_id;
+            select $claim_id;
+            """,
+            "claim_id",
+        )
+        self.assertEqual(
+            {claim_id for (claim_id,) in unresolved},
+            {"CAUSE-PLANT-CAPACITY", "CAUSE-DEMAND-SPIKE"},
+        )
+
     def test_active_norm_authorization_requires_signature_evidence(self) -> None:
         rows = self._query_values(
             """
@@ -327,6 +457,64 @@ class TypeDBSchemaIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0], ("NORM-SCM-001", "AUTH-001", "ed25519:test-signature"))
+
+    def test_v0_4_cq_11_condition_match_is_queryable_but_non_causal(self) -> None:
+        package = load_rd_scenario(PROJECT_ROOT)
+        RdTypeDBRepository(self.driver, self.database).ingest(package)
+
+        risks = self._query_values(
+            """
+            match
+              $change isa engineering-change, has rid "PLN-2026-014";
+              $material_link isa change-material,
+                links (proposed-change: $change, proposed-material: $material);
+              $material has rid $material_id;
+              $risk isa change-risk,
+                links (assessed-change: $change, matched-condition: $condition),
+                has classification $classification,
+                has status $transfer_status,
+                has causal-conclusion $causal;
+              $condition has rid $condition_id;
+            select $material_id, $condition_id, $classification,
+                   $transfer_status, $causal;
+            """,
+            "material_id",
+            "condition_id",
+            "classification",
+            "transfer_status",
+            "causal",
+        )
+        self.assertEqual(len(risks), 3)
+        self.assertEqual({row[0] for row in risks}, {"MDS-MAT-0007"})
+        self.assertEqual(
+            {row[1] for row in risks},
+            {
+                "COND-BINDER-PVDF-H2",
+                "COND-PROCESS-SOLVENT-NMP",
+                "COND-HIGH-TEMPERATURE-STORAGE-TEST",
+            },
+        )
+        self.assertEqual({row[2] for row in risks}, {"historical-condition-match"})
+        self.assertEqual({row[3] for row in risks}, {"unresolved-cross-design"})
+        self.assertEqual({row[4] for row in risks}, {False})
+
+        decisions = self._query_values(
+            """
+            match
+              $link isa change-decision,
+                links (governed-change: $change, risk-decision: $decision);
+              $change has rid "PLN-2026-014";
+              $decision has status $status;
+              $evidence_link isa decision-evidence,
+                links (evidenced-decision: $decision, supporting-evidence: $evidence);
+              $evidence has rid $evidence_id;
+            select $status, $evidence_id;
+            """,
+            "status",
+            "evidence_id",
+        )
+        self.assertEqual(len(decisions), 7)
+        self.assertEqual({status for status, _ in decisions}, {"approval-required"})
 
     def test_generated_read_query_requires_all_bound_gates(self) -> None:
         query = 'match $material isa material, has rid "MAT-001";'
