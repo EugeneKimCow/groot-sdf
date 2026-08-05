@@ -1,0 +1,5 @@
+reg_id,reg_name,jurisdiction,note
+REG-01,REACH SVHC 후보물질목록,EU,고위험성 우려물질(허가 후보)
+REG-02,EU 배터리규정 2023/1542 공급망 실사 대상원료,EU,코발트·천연흑연·리튬·니켈
+REG-03,산업안전보건법 관리대상 유해물질,KR,
+REG-04,화학물질관리법 유독물질,KR,

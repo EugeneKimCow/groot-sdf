@@ -1,0 +1,15 @@
+material_id,std_name,category,note
+MDS-MAT-0001,NCM811-G2,양극활물질,Ni:Co:Mn=8:1:1 2세대
+MDS-MAT-0002,NCM811-G3,양극활물질,3세대(표면 코팅 개선)
+MDS-MAT-0003,LFP-E1,양극활물질,ESS 롱셀용 LFP
+MDS-MAT-0004,AG-4,음극활물질,인조흑연
+MDS-MAT-0005,SiOx-7,음극활물질,실리콘산화물(블렌드용)
+MDS-MAT-0006,PVDF-H1,바인더(양극),표준 분자량
+MDS-MAT-0007,PVDF-H2,바인더(양극),고분자량·접착력 개선
+MDS-MAT-0008,CNT-D2,도전재,다중벽 CNT 분산액(NMP 베이스)
+MDS-MAT-0009,EL-Q3,전해액,LiPF6/EC/EMC + VC 첨가
+MDS-MAT-0010,SEP-C9,분리막,세라믹(알루미나) 코팅 PE
+MDS-MAT-0011,NMP,공정용매,양극 슬러리용
+MDS-MAT-0012,SBR-W1,바인더(음극),수계 SBR계
+MDS-MAT-0013,AL-F12,양극 집전체,알루미늄박 12um
+MDS-MAT-0014,CU-F6,음극 집전체,동박 6um

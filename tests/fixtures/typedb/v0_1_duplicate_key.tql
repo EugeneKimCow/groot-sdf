@@ -1,0 +1,6 @@
+# The rid key must reject a second material with the same domain identifier.
+
+insert
+  $duplicate isa material,
+    has rid "MAT-001",
+    has name "Duplicate Resin";

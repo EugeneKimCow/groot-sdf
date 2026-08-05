@@ -1,0 +1,4 @@
+spec_id,test_name,version,criteria,effective_date,approver,basis_doc,status
+SPEC-HT-01,고온보존(60C 4주),v3,용량유지율 >= 95% AND 두께변화 <= 8%,2025-09-01,신뢰성평가팀 정민석 수석,DOC-2025-0342,현행
+SPEC-HT-01,고온보존(60C 4주),v2,용량유지율 >= 93%,2024-03-02,신뢰성평가팀 정민석 수석,,폐지(2025-09-01)
+SPEC-DCIR-02,출력특성(DCIR),v1,초기 DCIR 기준표 대비 +10% 이내,2025-05-12,신뢰성평가팀 오하늘 책임,,현행

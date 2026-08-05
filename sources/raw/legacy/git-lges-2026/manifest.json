@@ -1,0 +1,193 @@
+{
+  "logical_ts": "2026-07-05T00:00:00+09:00",
+  "built_at": "2026-07-14T18:39:24+00:00",
+  "golden_sha256": "32eea5be19572ed24f0bd7ad9560801879b1a6d2c8bfcccd4b607a97eb26d037",
+  "sources": [
+    {
+      "path": "lab0-semantic-fabric/data/hsm/regulation_listings.csv",
+      "table": "hsm.regulation_listings",
+      "rows": 7,
+      "sha256": "f8f3307317d5a2634a9068da61dee459e2d8fb3902d54a4c23df9dba3b127262"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/hsm/regulations.csv",
+      "table": "hsm.regulations",
+      "rows": 4,
+      "sha256": "f2277aa5dee53ab8e7eb099ea43a95d149dafb0083590777030b764726cedd11"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/hsm/substance_hierarchy.csv",
+      "table": "hsm.substance_hierarchy",
+      "rows": 8,
+      "sha256": "7cd1aa3701e0cf6b2786aea5525016ba8236cf3de718d76f77ab661386e633d7"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/hsm/substances.csv",
+      "table": "hsm.substances",
+      "rows": 20,
+      "sha256": "713607756e76dfa166757d3ebed03cc2cc87d880409f209297bf6ef1fd9fd1aa"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/hsm/supplier_declarations.csv",
+      "table": "hsm.supplier_declarations",
+      "rows": 33,
+      "sha256": "2d85d0a219bf0a565792c50bba63a14df8f94a7902dfafe7f5b1987c3cc0f4b6"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/prs/pr_header.csv",
+      "table": "prs.pr_header",
+      "rows": 7,
+      "sha256": "e7e8861f1b8bfef16454e5138c3a2fa008f3e7bc92427613ec2a559d65107ee3"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/prs/pr_lines.csv",
+      "table": "prs.pr_lines",
+      "rows": 18,
+      "sha256": "83163e5b901f460d98a09c1c245712ad935ea9cae8b3a08da436c900035419df"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/prs/suppliers.csv",
+      "table": "prs.suppliers",
+      "rows": 10,
+      "sha256": "8ed3b602541289b2ce7851bc67ce8af7d6097f45a968bb0094392f53e1257ced"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/mds/item_master.csv",
+      "table": "mds.item_master",
+      "rows": 13,
+      "sha256": "06cdce290024e7f6abb1d46613ab75d7a89a07a684a103fce33ecede1416058c"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/mds/material_properties.csv",
+      "table": "mds.material_properties",
+      "rows": 8,
+      "sha256": "e0f25172f57635732bcd097a3e3068d1542736a253406e62d401214bc332adb7"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/mds/materials.csv",
+      "table": "mds.materials",
+      "rows": 14,
+      "sha256": "39d50ac2ec609d242dd4b5a737ca64c039de1d1d734aafe18a7e5be653454324"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/build_materials.csv",
+      "table": "cdn.build_materials",
+      "rows": 18,
+      "sha256": "2d4e333d49d179e247064e1a2445b74a278d6daf860af87a4aebf1d36ac776a5"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/builds.csv",
+      "table": "cdn.builds",
+      "rows": 6,
+      "sha256": "b01d65ed736f729ae27b24eb7cfd8566d485c51a84dec8b1da1e0754f99bc2e7"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/cell_lots.csv",
+      "table": "cdn.cell_lots",
+      "rows": 27,
+      "sha256": "f6e6c7889edc93ede004ea220825c893058608420103a184022f503a8a9ab295"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/dn_composition.csv",
+      "table": "cdn.dn_composition",
+      "rows": 34,
+      "sha256": "2ffbd60d7dcfa8a0e45b4d9e0bc1854b9510db77e81e0ee7511b8c47114bf458"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/dn_master.csv",
+      "table": "cdn.dn_master",
+      "rows": 3,
+      "sha256": "37f800389e00c9de0b4fce0d504350d1e12a5c3df4869b940635259eceed3b5f"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/dn_revisions.csv",
+      "table": "cdn.dn_revisions",
+      "rows": 5,
+      "sha256": "ff0c93d765b37e3ed3f2f9ba8ce5f0fd28e5a1e89cb22b0f069c76a1e5bce052"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/lot_genealogy.csv",
+      "table": "cdn.lot_genealogy",
+      "rows": 23,
+      "sha256": "8cb0f33e63668fbb9e86523018718e343f0b633281123dd80f440d4cb8de4a37"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/mdn_bom.csv",
+      "table": "cdn.mdn_bom",
+      "rows": 4,
+      "sha256": "ceb4227e16bfcddd02b138cda1e684a4ccfa71600cf0e0a2506fd44d6086402b"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/mdn_master.csv",
+      "table": "cdn.mdn_master",
+      "rows": 2,
+      "sha256": "664a0f48c2d8dcc28475bccec19f309d2f02a68f21a2d4d430a3476359be35ec"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/module_builds.csv",
+      "table": "cdn.module_builds",
+      "rows": 2,
+      "sha256": "05139d2ce7efcd0c1ccec6504688a3e692361eec16e07b339f15188b86c7491e"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/cdn/module_consumption.csv",
+      "table": "cdn.module_consumption",
+      "rows": 2,
+      "sha256": "82ffbfc33423ec516d337c61c2dcf1d85a3f7787aa0bd1287b88407377ec4ebf"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/experiments.csv",
+      "table": "elisa.experiments",
+      "rows": 8,
+      "sha256": "b6d6873cdb428ecab2107f06291757f0c1c6e8ed8ca3a693ef2c95d9314f3362"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/plans.csv",
+      "table": "elisa.plans",
+      "rows": 5,
+      "sha256": "d0fa2b804dbc491b674d519a29ad861715680a9951497e287f947d4831c68b3d"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/test_specs.csv",
+      "table": "elisa.test_specs",
+      "rows": 3,
+      "sha256": "06f3fbac492a6d7e823462a4a3026028e8ff06744ff2ec96abbe32213e33f044"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/warehouse/cell_measurements.csv",
+      "table": "wh.cell_measurements",
+      "rows": 892,
+      "sha256": "6f54f8539f66038aaa8e2323c623a99e2c2dccd1012702b12373f32f1b9f57b8"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/docs/DOC-2025-0342_고온보존_시험기준서_v3.md",
+      "table": "elisa.docs",
+      "rows": 1,
+      "sha256": "148e2da05de6b81b1649190670a3872c32246ab51dec33c4b6629bfbecec92d4"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0052R_출력특성_불합격_검토.md",
+      "table": "elisa.docs",
+      "rows": 1,
+      "sha256": "47d7dc534438f5395e4cb16ecbfbd2335bef273fb507d97714a367d1f5bd4b6a"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0059_실리콘음극_스웰링_평가.md",
+      "table": "elisa.docs",
+      "rows": 1,
+      "sha256": "f928a2fe3267693dda65de2f592e9edaa67e642bfba5d375797cc84b44597f36"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0087_NMP_대체공정_검토.md",
+      "table": "elisa.docs",
+      "rows": 1,
+      "sha256": "a9ebd2f3b2098f28deb38199a134f2cf07cd47076070a319b16185a5c94bd8e1"
+    },
+    {
+      "path": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0113_고온보존_불합격_원인분석.md",
+      "table": "elisa.docs",
+      "rows": 1,
+      "sha256": "20a3eebaa4a5ee1f338b52c4d9fc3fc9606acf3e8acaeb1f144a855565e52856"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groot-semantic-decision-fabric"
+version = "0.1.0"
+description = "Governed semantic decision fabric for evidence-backed enterprise agents"
+requires-python = ">=3.12"
+dependencies = [
+  "typedb-driver==3.11.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

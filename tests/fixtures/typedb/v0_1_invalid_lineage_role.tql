@@ -1,0 +1,10 @@
+# A product cannot be used as the successor plan in plan lineage.
+
+match
+  $plan isa plan, has rid "PLAN-003";
+  $product isa product, has rid "PROD-001";
+insert
+  plan-supersession(
+    superseded-plan: $plan,
+    successor-plan: $product
+  ) has source-ref "invalid:product-as-plan";

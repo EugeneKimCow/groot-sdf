@@ -1,0 +1,51 @@
+name: groot
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-groot}
+      POSTGRES_USER: ${POSTGRES_USER:-groot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-groot-local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - groot-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-groot} -d ${POSTGRES_DB:-groot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  typedb:
+    image: typedb/typedb:3.11.5
+    ports:
+      - "1729:1729"
+    volumes:
+      - groot-typedb:/opt/typedb-all-linux-x86_64/server/data
+
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-groot-local}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - groot-neo4j:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  aas-environment:
+    image: eclipsebasyx/aas-environment:2.0.0-milestone-05
+    profiles: ["aas"]
+    ports:
+      - "8081:8081"
+
+volumes:
+  groot-postgres:
+  groot-typedb:
+  groot-neo4j:

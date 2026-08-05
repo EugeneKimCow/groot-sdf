@@ -1,0 +1,98 @@
+# GROOT TypeDB 3.x semantic core — v0.1 seed.
+# High-volume facts remain in PostgreSQL/warehouse. This schema owns identity,
+# scope, lineage, authority, and evidence links.
+
+define
+
+attribute rid value string;
+attribute name value string;
+attribute source-system value string;
+attribute external-id value string;
+attribute source-ref value string;
+attribute mapping-version value string;
+attribute status value string;
+attribute version-code value string;
+attribute valid-from value datetime;
+attribute valid-to value datetime;
+attribute semantic-id value string;
+attribute role-name value string;
+attribute priority-code value string;
+
+entity supplier,
+    owns rid @key, owns name,
+    plays supply-qualification:qualified-supplier;
+
+entity material,
+    owns rid @key, owns name,
+    plays external-identity:canonical,
+    plays supply-qualification:qualified-material,
+    plays product-use:used-material;
+
+entity product,
+    owns rid @key, owns name,
+    plays supply-qualification:qualified-product,
+    plays product-use:using-product,
+    plays plan-scope:planned-product;
+
+entity plant,
+    owns rid @key, owns name,
+    plays supply-qualification:qualified-plant,
+    plays plan-scope:planned-plant;
+
+entity customer,
+    owns rid @key, owns name, owns priority-code,
+    plays plan-scope:planned-customer;
+
+entity approval,
+    owns rid @key, owns status, owns valid-from, owns valid-to,
+    plays supply-qualification:qualification-approval;
+
+entity external-record,
+    owns rid @key, owns source-system, owns external-id, owns source-ref,
+    owns semantic-id,
+    plays external-identity:external;
+
+entity plan,
+    owns rid @key, owns name, owns version-code, owns status, owns valid-from,
+    plays plan-supersession:superseded-plan,
+    plays plan-supersession:successor-plan,
+    plays plan-scope:scoped-plan;
+
+relation external-identity
+    relates canonical @card(1),
+    relates external @card(1),
+    owns mapping-version @card(1),
+    owns source-ref @card(1);
+
+relation supply-qualification
+    relates qualified-supplier @card(1),
+    relates qualified-material @card(1),
+    relates qualified-plant @card(1),
+    relates qualified-product @card(1),
+    relates qualification-approval @card(1),
+    owns valid-from @card(1),
+    owns valid-to @card(1),
+    owns source-ref @card(1);
+
+relation product-use
+    relates using-product @card(1),
+    relates used-material @card(1),
+    owns role-name @card(1);
+
+relation plan-scope
+    relates scoped-plan @card(1),
+    relates planned-product @card(1),
+    relates planned-plant @card(1),
+    relates planned-customer @card(1);
+
+relation plan-supersession
+    relates superseded-plan @card(1),
+    relates successor-plan @card(1),
+    owns source-ref @card(1);
+
+fun plan-successors($p: plan) -> { plan }:
+  match
+    { (superseded-plan: $p, successor-plan: $succ) isa plan-supersession; }
+    or { let $mid in plan-successors($p);
+         (superseded-plan: $mid, successor-plan: $succ) isa plan-supersession; };
+  return { $succ };

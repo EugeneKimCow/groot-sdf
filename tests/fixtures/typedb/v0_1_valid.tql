@@ -1,0 +1,118 @@
+# Minimal valid v0.1 semantic fixture.
+# The identifiers and dates are synthetic and exist only for regression tests.
+
+insert
+  $supplier isa supplier,
+    has rid "SUP-001",
+    has name "Supplier Alpha";
+  $material isa material,
+    has rid "MAT-001",
+    has name "Resin A";
+  $product isa product,
+    has rid "PROD-001",
+    has name "Product One";
+  $plant isa plant,
+    has rid "PLANT-001",
+    has name "Plant One";
+  $customer isa customer,
+    has rid "CUST-001",
+    has name "Customer One",
+    has priority-code "P1";
+  $approval isa approval,
+    has rid "APR-001",
+    has status "approved",
+    has valid-from 2026-01-01T00:00:00,
+    has valid-to 2026-12-31T23:59:59;
+  $external isa external-record,
+    has rid "ERP-MAT-001",
+    has source-system "erp",
+    has external-id "100001",
+    has source-ref "erp.material:100001";
+
+  external-identity(
+    canonical: $material,
+    external: $external
+  ) has mapping-version "map-v1",
+    has source-ref "mapping:material-map-v1";
+
+  supply-qualification(
+    qualified-supplier: $supplier,
+    qualified-material: $material,
+    qualified-plant: $plant,
+    qualified-product: $product,
+    qualification-approval: $approval
+  ) has valid-from 2026-01-01T00:00:00,
+    has valid-to 2026-12-31T23:59:59,
+    has source-ref "qms.qualification:APR-001";
+
+  product-use(
+    using-product: $product,
+    used-material: $material
+  ) has role-name "primary-resin";
+
+  $plan1 isa plan,
+    has rid "PLAN-001",
+    has name "Baseline plan",
+    has version-code "1",
+    has status "superseded",
+    has valid-from 2026-01-01T00:00:00;
+  $plan2 isa plan,
+    has rid "PLAN-002",
+    has name "Supplier-delay response",
+    has version-code "2",
+    has status "superseded",
+    has valid-from 2026-02-01T00:00:00;
+  $plan3 isa plan,
+    has rid "PLAN-003",
+    has name "Approved recovery plan",
+    has version-code "3",
+    has status "active",
+    has valid-from 2026-03-01T00:00:00;
+
+  plan-scope(
+    scoped-plan: $plan1,
+    planned-product: $product,
+    planned-plant: $plant,
+    planned-customer: $customer
+  );
+  plan-supersession(
+    superseded-plan: $plan1,
+    successor-plan: $plan2
+  ) has source-ref "planning.change:CHG-001";
+  plan-supersession(
+    superseded-plan: $plan2,
+    successor-plan: $plan3
+  ) has source-ref "planning.change:CHG-002";
+
+  $authority isa authority,
+    has rid "AUTH-001",
+    has name "Supply Chain Policy Board";
+  $norm isa norm,
+    has rid "NORM-SCM-001",
+    has version-code "1.0.0",
+    has status "active",
+    has valid-from 2026-01-01T00:00:00,
+    has valid-to 2026-12-31T23:59:59;
+  norm-signature(
+    signed-norm: $norm,
+    signer: $authority
+  ) has signature-value "ed25519:test-signature",
+    has signed-at 2026-01-01T00:00:00;
+
+  $evidence isa evidence,
+    has rid "EVID-001",
+    has evidence-kind "warehouse-snapshot",
+    has source-ref "postgres.production_plan:snapshot-001",
+    has snapshot-sha256 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+  $decision isa decision,
+    has rid "DEC-001",
+    has status "approved",
+    has decided-at 2026-03-02T12:00:00;
+  decision-evidence(
+    evidenced-decision: $decision,
+    supporting-evidence: $evidence
+  );
+  norm-application(
+    applied-norm: $norm,
+    governed-decision: $decision
+  );
