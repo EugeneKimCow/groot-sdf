@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "groot-release-manifest/1.0",
+  "release": "v0.5.0",
+  "classification": "synthetic-demo",
+  "artifacts": [
+    {
+      "role": "parent-release-manifest",
+      "path": "releases/v0.4.0/manifest.json",
+      "sha256": "c68afc18093b6d356f3586c410d640a20dcc733f9f6404ab67a17e4352800d82"
+    },
+    {
+      "role": "demo-manifest",
+      "path": "demo/v0.5.0/manifest.json",
+      "sha256": "8b7163a0c0db302d7b342a726ae973787dd581c2f57ff099d20dca0cbad04e0c"
+    },
+    {
+      "role": "query-catalog",
+      "path": "queries/v0.5.0/catalog.json",
+      "sha256": "4214e479a7906734f4ff600257313d3733a4e60132aed05a110b1a2e864e83c3"
+    },
+    {
+      "role": "demo-operational-schema",
+      "path": "postgres/schema/v0.5-demo.sql",
+      "sha256": "921ae3cadd250bea66ba3fd8f0b597b93e77427b1dda737a3d969a630f0ea458"
+    },
+    {
+      "role": "pgvector-schema",
+      "path": "postgres/schema/v0.5-vector.sql",
+      "sha256": "a04b70afa579642bd830428d78826c4a04a2d444a0ede8f7947c288583e4e90c"
+    },
+    {
+      "role": "end-to-end-expected-results",
+      "path": "demo/v0.5.0/expected-results.json",
+      "sha256": "9d313ccde6c6ba0759cf7794a21e90640a39dc6168071fd88fecea682e0838ce"
+    },
+    {
+      "role": "live-query-intent-evaluation",
+      "path": "llm/evaluations/2026-08-05-v0.5.0-query-intent.json",
+      "sha256": "f2dd894d892a8fe1c00c367f6dacefbea109aa9024a64c1e94a4d6b817113535"
+    },
+    {
+      "role": "compose-runtime",
+      "path": "compose.yaml",
+      "sha256": "8800096dfe2ff83c9fec9fe8e7ccd4d4c798356950c44f5fc71e0fac9c90de49"
+    }
+  ],
+  "gates": {
+    "demoDataset": "passed-4-sop-3-rd",
+    "queryCatalog": "passed-12-of-12",
+    "liveDataPlanes": "passed-postgres-typedb-neo4j-pgvector",
+    "pgvector": "passed-0.8.2",
+    "localModelIntent": "passed-4-of-4",
+    "rawQueryInput": "prohibited",
+    "endToEndFlows": "passed-2-of-2",
+    "authorityBoundary": "no-autonomous-execution"
+  }
+}

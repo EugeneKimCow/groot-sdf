@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "answerFingerprint": "61299c7a74f1963e4f9a4c5102f8c397f9bb8226138d2aa8342595a97d385908",
+      "caseId": "INTENT-AFFECTED-SCOPE",
+      "expectedCqId": "CQ-02",
+      "gates": {
+        "catalogOnly": true,
+        "latency": true,
+        "liveVerification": true,
+        "noAutonomousAuthority": true,
+        "noParameters": true,
+        "noRawQuery": true,
+        "selectedExpectedCq": true,
+        "untrustedBoundary": true
+      },
+      "livePlanes": [
+        "postgres",
+        "typedb"
+      ],
+      "passed": true,
+      "question": "공급자 소재 지연의 영향을 받는 제품, 공장, 고객, 기간은 무엇입니까?",
+      "routing": {
+        "cqId": "CQ-02",
+        "mode": "llm-bounded-intent",
+        "rationaleKo": "사용자의 질문은 '공급자 소재 지연'으로 인해 '어떤 제품, 공장, 고객, 기간이 영향을 받는지'를 묻고 있으며, 이는 제공된 CQ-02(지연된 공급자 소재로 인해 어떤 제품, 공장, 고객 및 기간이 영향을 받습니까?)의 정의와 정확히 일치합니다.",
+        "requestedModel": "groot/qwen3.5-35b-a3b:q5-k-m-64k",
+        "responseSha256": "a165cc64dc95d0a5abe7adeac25d6373e46307872be2d086f312528f87f297cf",
+        "servedModel": "model.gguf",
+        "trustStatus": "untrusted-intent-proposal"
+      },
+      "selectedCqId": "CQ-02",
+      "wallSeconds": 1.347508
+    },
+    {
+      "answerFingerprint": "5f84da4f1ab492e55112716fe5d4dc968eac818d70f77bc426415b28cec4effc",
+      "caseId": "INTENT-PLAN-LINEAGE",
+      "expectedCqId": "CQ-05",
+      "gates": {
+        "catalogOnly": true,
+        "latency": true,
+        "liveVerification": true,
+        "noAutonomousAuthority": true,
+        "noParameters": true,
+        "noRawQuery": true,
+        "selectedExpectedCq": true,
+        "untrustedBoundary": true
+      },
+      "livePlanes": [
+        "typedb"
+      ],
+      "passed": true,
+      "question": "원래 계획에서 이어지는 후속 계획 버전을 알려주세요.",
+      "routing": {
+        "cqId": "CQ-05",
+        "mode": "llm-bounded-intent",
+        "rationaleKo": "사용자의 질문은 '원래 계획에서 이어지는 후속 계획 버전'을 묻고 있으며, 이는 제공된 CQ-05의 정의인 '원래 계획에서 어떤 후속 계획 버전이 계승됩니까?'와 정확히 일치합니다.",
+        "requestedModel": "groot/qwen3.5-35b-a3b:q5-k-m-64k",
+        "responseSha256": "3044ec3299c24ec2a0b7fac7dce4c1b2e7dd1fd484bfedd2e2b5257648b02814",
+        "servedModel": "model.gguf",
+        "trustStatus": "untrusted-intent-proposal"
+      },
+      "selectedCqId": "CQ-05",
+      "wallSeconds": 1.149326
+    },
+    {
+      "answerFingerprint": "98fdd0096400382da8b372669e5626d71710a7ebd55f55fcb416c272d7d591e7",
+      "caseId": "INTENT-DEPENDENCY-BOUNDARY",
+      "expectedCqId": "CQ-07",
+      "gates": {
+        "catalogOnly": true,
+        "latency": true,
+        "liveVerification": true,
+        "noAutonomousAuthority": true,
+        "noParameters": true,
+        "noRawQuery": true,
+        "selectedExpectedCq": true,
+        "untrustedBoundary": true
+      },
+      "livePlanes": [
+        "neo4j"
+      ],
+      "passed": true,
+      "question": "공급 위험 경로는 단순 의존성입니까, 검토된 인과 주장입니까?",
+      "routing": {
+        "cqId": "CQ-07",
+        "mode": "llm-bounded-intent",
+        "rationaleKo": "사용자의 질문은 공급 위험 경로의 성질 (단순 의존성인지 검토된 인과 주장인지) 을 묻고 있으며, 이는 제공된 CQ-07의 정의와 정확히 일치합니다.",
+        "requestedModel": "groot/qwen3.5-35b-a3b:q5-k-m-64k",
+        "responseSha256": "503b6c1a2ddce8e801afd82a52a065c973885cac626f7d6e80d6804b9e95ab7a",
+        "servedModel": "model.gguf",
+        "trustStatus": "untrusted-intent-proposal"
+      },
+      "selectedCqId": "CQ-07",
+      "wallSeconds": 1.054737
+    },
+    {
+      "answerFingerprint": "41870effb74c60221fed02660a29ec850ea9d96ade027f49b815c0b10f75dda2",
+      "caseId": "INTENT-RD-CHANGE-RISK",
+      "expectedCqId": "CQ-11",
+      "gates": {
+        "catalogOnly": true,
+        "latency": true,
+        "liveVerification": true,
+        "noAutonomousAuthority": true,
+        "noParameters": true,
+        "noRawQuery": true,
+        "selectedExpectedCq": true,
+        "untrustedBoundary": true
+      },
+      "livePlanes": [
+        "pgvector",
+        "postgres",
+        "typedb"
+      ],
+      "passed": true,
+      "question": "R&D 소재 변경이 과거 실패 조건을 다시 도입합니까?",
+      "routing": {
+        "cqId": "CQ-11",
+        "mode": "llm-bounded-intent",
+        "rationaleKo": "사용자의 질문 'R&D 소재 변경이 과거 실패 조건을 다시 도입합니까?'는 제공된 목록 중 CQ-11의 정의인 'R&D 소재 변경이 과거 실패 조건을 다시 도입합니까?'와 정확히 일치합니다.",
+        "requestedModel": "groot/qwen3.5-35b-a3b:q5-k-m-64k",
+        "responseSha256": "854b020ebc851f00cf2f27de8b25f594391bd6981cbdbe4755921eb3eee15d24",
+        "servedModel": "model.gguf",
+        "trustStatus": "untrusted-intent-proposal"
+      },
+      "selectedCqId": "CQ-11",
+      "wallSeconds": 1.189437
+    }
+  ],
+  "evaluatedAt": "2026-08-05T09:02:55.048165+00:00",
+  "profile": "local-qwen35-bounded-query-intent",
+  "schemaVersion": "groot-query-intent-evaluation/0.5.0",
+  "summary": {
+    "failedCases": 0,
+    "gateStatus": "passed",
+    "passedCases": 4,
+    "totalCases": 4
+  },
+  "thresholds": {
+    "maxCaseWallSeconds": 10.0
+  }
+}

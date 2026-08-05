@@ -1,0 +1,23 @@
+{
+  "manifestVersion": "groot-rd-replay-manifest/0.4.0",
+  "scenarioId": "RND-2026-014-H2-REINTRODUCTION",
+  "classification": "synthetic",
+  "logicalAsOf": "2026-07-05T00:00:00+09:00",
+  "artifacts": [
+    {
+      "role": "scenario-input",
+      "path": "scenarios/v0.4.0/material-change-risk.json",
+      "sha256": "a35056cdba054b552ced3be40ce851f003bf9bf6fcfb9f72256bb587989d318b"
+    },
+    {
+      "role": "locked-ground-truth",
+      "path": "tests/gold/v0.4.0-rd-change-risk.json",
+      "sha256": "830559598bdc2ed18bbab0cd5229ed971c182cf0f99e6e8448703dca6d7d93dd"
+    },
+    {
+      "role": "legacy-source-manifest",
+      "path": "sources/raw/legacy/git-lges-2026/manifest.json",
+      "sha256": "561aeca265139e3bc4c8518cada496d45d200d64bfb366c065c9194b29cf26fc"
+    }
+  ]
+}

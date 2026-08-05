@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "groot-release-manifest/1.0",
+  "release": "v0.4.0",
+  "classification": "synthetic-evaluation",
+  "artifacts": [
+    {
+      "role": "parent-release-manifest",
+      "path": "releases/v0.3.0/manifest.json",
+      "sha256": "5e44eba821a7d4dd594a7ed2c93713142053853e83a9583c8b3b4d4a67657d57"
+    },
+    {
+      "role": "rd-replay-manifest",
+      "path": "scenarios/v0.4.0/manifest.json",
+      "sha256": "4c07b95d52f368ed7b044ba118fc0c4116bdad077542cdf6ebd4082a476be617"
+    },
+    {
+      "role": "rd-semantic-schema",
+      "path": "typedb/schema/v0.4-rd-risk.tql",
+      "sha256": "bab12df9ec25f57febd3058e948e40ad77111901dbbc0bd972beba2c4b309657"
+    },
+    {
+      "role": "document-vector-projection",
+      "path": "vector-index/projections/v0.4.0.json",
+      "sha256": "7fb16283ce5c6bda137df8b47012f40b0296791353fd252aa2e2bc52c61ec886"
+    },
+    {
+      "role": "contract-reuse-evaluation",
+      "path": "evaluations/v0.4.0-contract-reuse.json",
+      "sha256": "306bde52a26d385a2b7a943bd06110941032a555b3befa35bca0e99bf36334d7"
+    },
+    {
+      "role": "build-vs-buy-assessment",
+      "path": "evaluations/v0.4.0-build-vs-buy.json",
+      "sha256": "291eabb1b4f55507c88dde6c86c54c32dedf528a3b75ca5d7ec7dfa59d1007a3"
+    }
+  ],
+  "gates": {
+    "cq11Replay": "passed",
+    "historicalConditionMatch": "passed",
+    "crossDesignCausality": "unresolved",
+    "typedbIntegration": "passed",
+    "vectorRebuild": "passed",
+    "authorityBoundary": "approval-required",
+    "buildVsBuy": "architecture-assessment-not-benchmark"
+  }
+}

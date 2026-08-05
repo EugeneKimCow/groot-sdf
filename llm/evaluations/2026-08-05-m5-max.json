@@ -1,0 +1,21 @@
+{
+  "benchmark": {
+    "completion_tokens_per_second": 92.01927840690335,
+    "completion_tokens": 125,
+    "prompt_tokens_per_second": 475.92477106377396,
+    "prompt_tokens": 118,
+    "response_sha256": "741363660cd3bc75bc8da68b6b493cb12a7e1d0c38fc056459d2672bdc745703",
+    "served_model": "model.gguf",
+    "total_tokens": 243,
+    "wall_seconds": 1.520572
+  },
+  "date": "2026-08-05",
+  "hardware": "Apple M5 Max, 40-core GPU, 128 GB unified memory, Metal 4",
+  "integration_gate": "passed",
+  "iterations": 1,
+  "profile": "groot-structured-typeql-proposal-v1",
+  "reasoning_enabled": false,
+  "requested_model": "groot/qwen3.5-35b-a3b:q5-k-m-64k",
+  "runtime_manifest": "llm/models/v0.3.0-local.json",
+  "scope": "Warm single-request smoke benchmark; not a statistical or quality claim"
+}

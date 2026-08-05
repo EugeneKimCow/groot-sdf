@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "groot-sop-scenario/0.3.0",
+  "scenarioId": "SOP-2026-W29-SUPPLIER-DELAY",
+  "classification": "synthetic",
+  "asOf": "2026-07-17T09:00:00+09:00",
+  "description": "A locked synthetic S&OP deviation in which a delayed approved material constrains a customer commitment.",
+  "sourceSnapshots": [
+    {
+      "role": "legacy-source-manifest",
+      "locator": "sources/raw/legacy/git-lges-2026/manifest.json",
+      "sha256": "561aeca265139e3bc4c8518cada496d45d200d64bfb366c065c9194b29cf26fc"
+    }
+  ],
+  "identityBindings": [
+    {
+      "canonicalId": "MAT-NCM811-G2",
+      "plmMaterialId": "MDS-MAT-0001",
+      "erpItemId": "ITM-100341",
+      "approvedSupplierId": "SUP-01",
+      "alternativeSupplierId": "SUP-02"
+    },
+    {
+      "canonicalId": "PRODUCT-PCV-N78-MODULE",
+      "designId": "DN-C-2401",
+      "moduleDesignId": "MDN-1102",
+      "erpProductId": "FG-PCV-N78-12S"
+    }
+  ],
+  "deviation": {
+    "deviationId": "DEV-OTIF-2026-W29-001",
+    "metric": "on-time-in-full",
+    "committedQuantity": 1000,
+    "actualQuantity": 600,
+    "gapQuantity": 400,
+    "unit": "module",
+    "dueDate": "2026-07-17"
+  },
+  "affectedScope": {
+    "products": [
+      "FG-PCV-N78-12S"
+    ],
+    "plants": [
+      "PLANT-OCHANG-PILOT"
+    ],
+    "customers": [
+      "CUSTOMER-AURORA-CV"
+    ],
+    "periods": [
+      "2026-W29"
+    ]
+  },
+  "plans": [
+    {
+      "planId": "SOP-PLAN-2026-W29-v1",
+      "version": 1,
+      "parentPlanId": null,
+      "activeFrom": "2026-07-01T09:00:00+09:00",
+      "activeUntil": "2026-07-08T08:59:59+09:00",
+      "customerCommitmentRecordedAt": "2026-07-02T15:00:00+09:00",
+      "demandQuantity": 1000,
+      "plannedProductionQuantity": 1000,
+      "assumptions": [
+        "ASSUME-SUP01-ON-TIME",
+        "ASSUME-PLANT-CAPACITY-AVAILABLE",
+        "ASSUME-DEMAND-FROZEN"
+      ]
+    },
+    {
+      "planId": "SOP-PLAN-2026-W29-v2",
+      "version": 2,
+      "parentPlanId": "SOP-PLAN-2026-W29-v1",
+      "activeFrom": "2026-07-08T09:00:00+09:00",
+      "activeUntil": null,
+      "customerCommitmentRecordedAt": null,
+      "demandQuantity": 1000,
+      "plannedProductionQuantity": 600,
+      "assumptions": [
+        "ASSUME-SUP01-400KG-DELAYED",
+        "ASSUME-SUP02-NOT-AUTHORIZED",
+        "ASSUME-DEMAND-FROZEN"
+      ]
+    }
+  ],
+  "supply": {
+    "materialId": "MAT-NCM811-G2",
+    "unit": "kg",
+    "initialInventoryQuantity": 0,
+    "plannedReceiptQuantity": 1000,
+    "availableByProductionCutoffQuantity": 600,
+    "delayedQuantity": 400,
+    "plannedReceiptDate": "2026-07-06",
+    "delayedReceiptDate": "2026-07-20",
+    "productionCutoffDate": "2026-07-15",
+    "supplierId": "SUP-01"
+  },
+  "operations": {
+    "plantId": "PLANT-OCHANG-PILOT",
+    "capacityQuantity": 1200,
+    "materialUsagePerFinishedUnit": 1,
+    "actualProductionQuantity": 600,
+    "actualShipmentQuantity": 600
+  },
+  "qualification": {
+    "normId": "NORM-SUPPLIER-QUALIFICATION-001",
+    "normVersion": "1.0.0",
+    "normStatus": "active",
+    "normSignature": "ed25519:synthetic-scenario-signature",
+    "rule": "Only an approved supplier-grade qualification may be used for committed customer production.",
+    "alternativeSupplierId": "SUP-02",
+    "alternativeItemId": "ITM-100355",
+    "alternativeStatus": "on-hold",
+    "authorityDecisionId": "QMS-HOLD-SUP02-2026-03-20"
+  },
+  "counterfactualTests": [
+    {
+      "testId": "CF-REMOVE-SUP01-DELAY",
+      "intervention": "Make the full approved SUP-01 receipt available by the production cutoff.",
+      "availableMaterialQuantity": 1000,
+      "policyValid": true,
+      "expectedProductionQuantity": 1000,
+      "expectedShipmentQuantity": 1000,
+      "expectedGapQuantity": 0
+    },
+    {
+      "testId": "CF-ALLOW-SUP02-WITHOUT-QUALIFICATION",
+      "intervention": "Add 400 kg from SUP-02 despite its qualification hold.",
+      "availableMaterialQuantity": 1000,
+      "policyValid": false,
+      "expectedProductionQuantity": 1000,
+      "expectedShipmentQuantity": 1000,
+      "expectedGapQuantity": 0
+    }
+  ],
+  "correctiveOptions": [
+    {
+      "optionId": "OPT-EXPEDITE-SUP01-300KG",
+      "description": "Expedite 300 kg from the approved supplier before the production cutoff.",
+      "estimatedRecoveredQuantity": 300,
+      "estimatedResidualGapQuantity": 100,
+      "policyAllowed": true,
+      "policyReason": "approved-supplier-and-material"
+    },
+    {
+      "optionId": "OPT-USE-SUP02-400KG",
+      "description": "Use the on-time alternative supplier material to close all 400 units.",
+      "estimatedRecoveredQuantity": 400,
+      "estimatedResidualGapQuantity": 0,
+      "policyAllowed": false,
+      "policyReason": "supplier-qualification-on-hold"
+    }
+  ],
+  "dependencyPaths": [
+    {
+      "pathId": "PATH-SUP01-MATERIAL-PRODUCT-CUSTOMER",
+      "nodes": [
+        "SUP-01",
+        "MAT-NCM811-G2",
+        "FG-PCV-N78-12S",
+        "CUSTOMER-AURORA-CV"
+      ],
+      "reviewedCausal": false
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "EVID-PLAN-v1",
+      "kind": "structured-fact",
+      "sourcePlane": "aps",
+      "locator": "scenario:SOP-PLAN-2026-W29-v1",
+      "sourceSnapshotRole": "scenario-input"
+    },
+    {
+      "evidenceId": "EVID-PLAN-v2",
+      "kind": "structured-fact",
+      "sourcePlane": "aps",
+      "locator": "scenario:SOP-PLAN-2026-W29-v2",
+      "sourceSnapshotRole": "scenario-input"
+    },
+    {
+      "evidenceId": "EVID-SUP01-RECEIPT",
+      "kind": "structured-fact",
+      "sourcePlane": "erp",
+      "locator": "scenario:supply:SUP-01:2026-W29",
+      "sourceSnapshotRole": "scenario-input"
+    },
+    {
+      "evidenceId": "EVID-PRODUCTION-ACTUAL",
+      "kind": "structured-fact",
+      "sourcePlane": "mes",
+      "locator": "scenario:production:PLANT-OCHANG-PILOT:2026-W29",
+      "sourceSnapshotRole": "scenario-input"
+    },
+    {
+      "evidenceId": "EVID-CUSTOMER-COMMITMENT",
+      "kind": "structured-fact",
+      "sourcePlane": "erp",
+      "locator": "scenario:commitment:CUSTOMER-AURORA-CV:2026-W29",
+      "sourceSnapshotRole": "scenario-input"
+    },
+    {
+      "evidenceId": "EVID-CAPACITY-AVAILABLE",
+      "kind": "structured-fact",
+      "sourcePlane": "mes",
+      "locator": "scenario:capacity:PLANT-OCHANG-PILOT:2026-W29",
+      "sourceSnapshotRole": "scenario-input"
+    },
+    {
+      "evidenceId": "EVID-DEMAND-FROZEN",
+      "kind": "structured-fact",
+      "sourcePlane": "aps",
+      "locator": "scenario:demand:CUSTOMER-AURORA-CV:2026-W29",
+      "sourceSnapshotRole": "scenario-input"
+    },
+    {
+      "evidenceId": "EVID-SUP02-QUALIFICATION-HOLD",
+      "kind": "document-finding",
+      "sourcePlane": "qms-document",
+      "locator": "sources/raw/legacy/git-lges-2026/lab0-semantic-fabric/data/elisa/docs/DOC-2026-0052R_출력특성_불합격_검토.md",
+      "sourceSnapshotRole": "legacy-source-manifest",
+      "sourceSha256": "47d7dc534438f5395e4cb16ecbfbd2335bef273fb507d97714a367d1f5bd4b6a"
+    },
+    {
+      "evidenceId": "EVID-SUPPLY-DEPENDENCY-PATH",
+      "kind": "graph-dependency",
+      "sourcePlane": "neo4j",
+      "locator": "scenario:PATH-SUP01-MATERIAL-PRODUCT-CUSTOMER",
+      "sourceSnapshotRole": "scenario-input"
+    }
+  ]
+}

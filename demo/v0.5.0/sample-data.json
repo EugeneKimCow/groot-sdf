@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "groot-demo-dataset/0.5.0",
+  "datasetId": "GROOT-DEMO-V0.5",
+  "classification": "synthetic",
+  "logicalAsOf": "2026-08-05T18:00:00+09:00",
+  "dimensions": {
+    "suppliers": [
+      {"supplierId": "SUP-01", "name": "Synthetic approved supplier", "status": "approved"},
+      {"supplierId": "SUP-02", "name": "Synthetic qualification-hold supplier", "status": "on-hold"},
+      {"supplierId": "SUP-03", "name": "Synthetic backup supplier", "status": "approved"}
+    ],
+    "materials": [
+      {"materialId": "MAT-NCM811-G2", "name": "NCM811-G2", "kind": "cathode-active-material"},
+      {"materialId": "MDS-MAT-0007", "name": "FC-PV905H", "kind": "cathode-binder"},
+      {"materialId": "MAT-NCM811-G3", "name": "NCM811-G3", "kind": "cathode-active-material"}
+    ],
+    "products": [
+      {"productId": "FG-PCV-N78-12S", "name": "Synthetic PCV-N78 12S module"},
+      {"productId": "FG-ESS-N78-08S", "name": "Synthetic ESS-N78 8S module"}
+    ],
+    "plants": [
+      {"plantId": "PLANT-OCHANG-PILOT", "name": "Synthetic Ochang pilot plant"},
+      {"plantId": "PLANT-GUMI-MODULE", "name": "Synthetic Gumi module plant"}
+    ],
+    "customers": [
+      {"customerId": "CUSTOMER-AURORA-CV", "name": "Synthetic Aurora CV customer"},
+      {"customerId": "CUSTOMER-NOVA-ESS", "name": "Synthetic Nova ESS customer"}
+    ]
+  },
+  "planVersions": [
+    {
+      "planId": "SOP-PLAN-2026-W29-v1",
+      "version": "1",
+      "parentPlanId": null,
+      "status": "reviewed-baseline",
+      "assumptions": ["ASSUME-SUP01-ON-TIME", "ASSUME-PLANT-CAPACITY-AVAILABLE", "ASSUME-DEMAND-FROZEN"]
+    },
+    {
+      "planId": "SOP-PLAN-2026-W29-v2",
+      "version": "2",
+      "parentPlanId": "SOP-PLAN-2026-W29-v1",
+      "status": "successor",
+      "assumptions": ["ASSUME-SUP01-EXPEDITE", "ASSUME-DEMAND-FROZEN"]
+    },
+    {
+      "planId": "DEMO-PLAN-ONTIME-v1",
+      "version": "1",
+      "parentPlanId": null,
+      "status": "unreviewed-demo",
+      "assumptions": ["ASSUME-SUP03-ON-TIME", "ASSUME-CAPACITY-AVAILABLE"]
+    },
+    {
+      "planId": "DEMO-PLAN-DOWNTIME-v1",
+      "version": "1",
+      "parentPlanId": null,
+      "status": "unreviewed-demo",
+      "assumptions": ["ASSUME-SUPPLY-AVAILABLE", "ASSUME-NO-DOWNTIME"]
+    },
+    {
+      "planId": "DEMO-PLAN-DEMAND-v1",
+      "version": "1",
+      "parentPlanId": null,
+      "status": "superseded-demo",
+      "assumptions": ["ASSUME-DEMAND-900"]
+    },
+    {
+      "planId": "DEMO-PLAN-DEMAND-v2",
+      "version": "2",
+      "parentPlanId": "DEMO-PLAN-DEMAND-v1",
+      "status": "unreviewed-demo",
+      "assumptions": ["ASSUME-DEMAND-1200", "ASSUME-SUPPLY-1000"]
+    }
+  ],
+  "planningCases": [
+    {
+      "scenarioId": "SOP-2026-W29-SUPPLIER-DELAY",
+      "caseLabel": "reviewed-supplier-delay",
+      "reviewStatus": "reviewed",
+      "reviewedAssessmentRef": "evidence-ledger/v0.3.0/assessment.json",
+      "planId": "SOP-PLAN-2026-W29-v1",
+      "supplierId": "SUP-01",
+      "materialId": "MAT-NCM811-G2",
+      "productId": "FG-PCV-N78-12S",
+      "plantId": "PLANT-OCHANG-PILOT",
+      "customerId": "CUSTOMER-AURORA-CV",
+      "periodId": "2026-W29",
+      "committedQuantity": 1000,
+      "availableMaterialQuantity": 600,
+      "capacityQuantity": 1200,
+      "productionQuantity": 600,
+      "shipmentQuantity": 600,
+      "gapQuantity": 400,
+      "unit": "module"
+    },
+    {
+      "scenarioId": "SOP-DEMO-2026-W30-ON-TIME",
+      "caseLabel": "on-time-control",
+      "reviewStatus": "unreviewed",
+      "reviewedAssessmentRef": null,
+      "planId": "DEMO-PLAN-ONTIME-v1",
+      "supplierId": "SUP-03",
+      "materialId": "MAT-NCM811-G3",
+      "productId": "FG-ESS-N78-08S",
+      "plantId": "PLANT-GUMI-MODULE",
+      "customerId": "CUSTOMER-NOVA-ESS",
+      "periodId": "2026-W30",
+      "committedQuantity": 800,
+      "availableMaterialQuantity": 900,
+      "capacityQuantity": 1000,
+      "productionQuantity": 800,
+      "shipmentQuantity": 800,
+      "gapQuantity": 0,
+      "unit": "module"
+    },
+    {
+      "scenarioId": "SOP-DEMO-2026-W31-DOWNTIME",
+      "caseLabel": "capacity-limited-candidate",
+      "reviewStatus": "unreviewed",
+      "reviewedAssessmentRef": null,
+      "planId": "DEMO-PLAN-DOWNTIME-v1",
+      "supplierId": "SUP-03",
+      "materialId": "MAT-NCM811-G3",
+      "productId": "FG-ESS-N78-08S",
+      "plantId": "PLANT-GUMI-MODULE",
+      "customerId": "CUSTOMER-NOVA-ESS",
+      "periodId": "2026-W31",
+      "committedQuantity": 900,
+      "availableMaterialQuantity": 1000,
+      "capacityQuantity": 550,
+      "productionQuantity": 550,
+      "shipmentQuantity": 550,
+      "gapQuantity": 350,
+      "unit": "module"
+    },
+    {
+      "scenarioId": "SOP-DEMO-2026-W32-DEMAND-REVISION",
+      "caseLabel": "demand-revision-candidate",
+      "reviewStatus": "unreviewed",
+      "reviewedAssessmentRef": null,
+      "planId": "DEMO-PLAN-DEMAND-v2",
+      "supplierId": "SUP-01",
+      "materialId": "MAT-NCM811-G2",
+      "productId": "FG-PCV-N78-12S",
+      "plantId": "PLANT-OCHANG-PILOT",
+      "customerId": "CUSTOMER-AURORA-CV",
+      "periodId": "2026-W32",
+      "committedQuantity": 1200,
+      "availableMaterialQuantity": 1000,
+      "capacityQuantity": 1400,
+      "productionQuantity": 1000,
+      "shipmentQuantity": 1000,
+      "gapQuantity": 200,
+      "unit": "module"
+    }
+  ],
+  "engineeringCases": [
+    {
+      "changeId": "PLN-2026-014",
+      "targetDesignId": "DN-C-2402",
+      "materialId": "MDS-MAT-0007",
+      "reviewStatus": "reviewed",
+      "riskClassification": "historical-condition-match",
+      "causalConclusion": false,
+      "decisionStatus": "approval-required",
+      "reviewedAssessmentRef": "tests/gold/v0.4.0-rd-change-risk.json"
+    },
+    {
+      "changeId": "PLN-DEMO-2026-015",
+      "targetDesignId": "DN-C-2501",
+      "materialId": "MAT-NCM811-G3",
+      "reviewStatus": "unreviewed",
+      "riskClassification": "unassessed",
+      "causalConclusion": false,
+      "decisionStatus": "review-required",
+      "reviewedAssessmentRef": null
+    },
+    {
+      "changeId": "PLN-DEMO-2026-016",
+      "targetDesignId": "DN-C-2502",
+      "materialId": "MDS-MAT-0007",
+      "reviewStatus": "unreviewed",
+      "riskClassification": "candidate-condition-match",
+      "causalConclusion": false,
+      "decisionStatus": "review-required",
+      "reviewedAssessmentRef": null
+    }
+  ]
+}

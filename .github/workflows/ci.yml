@@ -69,6 +69,44 @@ jobs:
       - name: Run live TypeDB gates
         run: make test-typedb PYTHON=python
 
+  postgres-integration:
+    name: PostgreSQL operational replay
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg16-bookworm
+        env:
+          POSTGRES_DB: groot
+          POSTGRES_USER: groot
+          POSTGRES_PASSWORD: groot-local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U groot -d groot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project
+        run: python -m pip install -e .
+
+      - name: Replay locked operational facts twice
+        run: make test-postgres PYTHON=python
+
+      - name: Rebuild deterministic pgvector projection twice
+        run: make test-pgvector PYTHON=python
+
   interoperability-integration:
     name: BaSyx and Neo4j interoperability
     runs-on: ubuntu-latest
@@ -116,3 +154,64 @@ jobs:
 
       - name: Rebuild deterministic Neo4j projection twice
         run: make test-neo4j PYTHON=python
+
+  governed-query-integration:
+    name: Governed query across live planes
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg16-bookworm
+        env:
+          POSTGRES_DB: groot
+          POSTGRES_USER: groot
+          POSTGRES_PASSWORD: groot-local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U groot -d groot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      typedb:
+        image: typedb/typedb:3.11.5
+        ports:
+          - 1729:1729
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/groot-local
+        ports:
+          - 7687:7687
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project
+        run: python -m pip install -e .
+
+      - name: Wait for TypeDB and Neo4j
+        shell: bash
+        run: |
+          for attempt in {1..60}; do
+            if python -c 'from tools.load_schema import connect; driver = connect(); driver.databases.all(); driver.close()' \
+              && python -c 'from neo4j import GraphDatabase; driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "groot-local")); driver.verify_connectivity(); driver.close()'; then
+              exit 0
+            fi
+            echo "Query services are not ready (attempt ${attempt}/60)"
+            sleep 2
+          done
+          exit 1
+
+      - name: Prepare all governed demo projections
+        run: make demo-prepare PYTHON=python
+
+      - name: Execute all catalog queries across live planes
+        run: make test-query PYTHON=python

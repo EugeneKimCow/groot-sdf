@@ -1,0 +1,48 @@
+# GROOT reviewed RCA meaning and provenance — v0.3.
+# Operational quantities remain in PostgreSQL. This module stores semantic scope,
+# hypotheses, reviewed assessments, counterfactual identity, and evidence links.
+
+define
+
+attribute classification value string;
+attribute claim-text value string;
+attribute period-code value string;
+
+entity deviation,
+    owns rid @key, owns status, owns source-ref,
+    plays deviation-scope:scoped-deviation,
+    plays causal-assessment:assessed-deviation;
+
+entity causal-hypothesis,
+    owns rid @key, owns claim-text, owns status, owns classification,
+    plays hypothesis-evidence:evidenced-hypothesis,
+    plays causal-assessment:assessed-hypothesis;
+
+entity counterfactual-test,
+    owns rid @key, owns status, owns source-ref, owns snapshot-sha256,
+    plays causal-assessment:tested-counterfactual;
+
+product plays deviation-scope:affected-product;
+plant plays deviation-scope:affected-plant;
+customer plays deviation-scope:affected-customer;
+evidence plays hypothesis-evidence:cited-evidence;
+
+relation deviation-scope
+    relates scoped-deviation @card(1),
+    relates affected-product @card(1),
+    relates affected-plant @card(1),
+    relates affected-customer @card(1),
+    owns period-code @card(1);
+
+relation hypothesis-evidence
+    relates evidenced-hypothesis @card(1),
+    relates cited-evidence @card(1),
+    owns role-name @card(1);
+
+relation causal-assessment
+    relates assessed-deviation @card(1),
+    relates assessed-hypothesis @card(1),
+    relates tested-counterfactual @card(1),
+    owns classification @card(1),
+    owns status @card(1),
+    owns source-ref @card(1);

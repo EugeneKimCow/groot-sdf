@@ -1,0 +1,37 @@
+{
+  "base_model": {
+    "license": "apache-2.0",
+    "name": "Qwen/Qwen3.5-35B-A3B",
+    "parameters": "34.66B",
+    "publisher": "Qwen"
+  },
+  "manifest_version": "1.0",
+  "profile": "groot-local-llm-v0.3",
+  "recorded_at": "2026-08-05",
+  "runtime": {
+    "acceleration": "Metal",
+    "engine": "llama.cpp",
+    "engine_digest": "sha256:aa3e239c5737a7fa56f3908a865eb75dfae214b9cfec2cdd929e4d5353c2d714",
+    "engine_revision": "ac4cdde",
+    "provider": "Docker Model Runner",
+    "provider_version": "1.1.38"
+  },
+  "serving_artifact": {
+    "context_tokens": 65536,
+    "docker_model_id": "sha256:6ad7ce94ca87bf284efcc51bfb65bb934cbb767f3b9c1da9a7e1b5b5a8965c68",
+    "reference": "groot/qwen3.5-35b-a3b:q5-k-m-64k"
+  },
+  "source_artifact": {
+    "docker_model_id": "sha256:8acd3c0c2ef5f72ee90af97abcd8409bbb59ab1ac51583534e488c71afbfb953",
+    "quantization": "MOSTLY_Q5_K_M",
+    "quantized_by": "Unsloth",
+    "reference": "hf.co/unsloth/Qwen3.5-35B-A3B-GGUF:Q5_K_M",
+    "size": "24.44GiB"
+  },
+  "validated_hardware": {
+    "chip": "Apple M5 Max",
+    "gpu_cores": 40,
+    "memory_gb": 128,
+    "metal": "Metal 4"
+  }
+}

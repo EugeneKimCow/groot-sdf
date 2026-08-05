@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "groot-demo-flows/0.5.0",
+  "datasetId": "GROOT-DEMO-V0.5",
+  "flows": [
+    {
+      "flowId": "SOP-RCA-END-TO-END",
+      "titleKo": "공급 지연 S&OP 원인분석",
+      "steps": [
+        {"cqId": "CQ-02", "parameters": {}},
+        {"cqId": "CQ-03", "parameters": {}},
+        {"cqId": "CQ-04", "parameters": {}},
+        {"cqId": "CQ-05", "parameters": {}},
+        {"cqId": "CQ-08", "parameters": {}},
+        {"cqId": "CQ-09", "parameters": {}},
+        {"cqId": "CQ-12", "parameters": {}}
+      ]
+    },
+    {
+      "flowId": "RD-CHANGE-RISK-END-TO-END",
+      "titleKo": "R&D 소재 변경 위험 검토",
+      "steps": [
+        {"cqId": "CQ-01", "parameters": {}},
+        {"cqId": "CQ-06", "parameters": {}},
+        {"cqId": "CQ-07", "parameters": {}},
+        {"cqId": "CQ-11", "parameters": {}}
+      ]
+    }
+  ]
+}

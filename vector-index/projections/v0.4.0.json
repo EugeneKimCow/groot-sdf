@@ -1,0 +1,139 @@
+{
+  "documents": [
+    {
+      "documentId": "DOC-2025-0342",
+      "locator": "lab0-semantic-fabric/data/elisa/docs/DOC-2025-0342_고온보존_시험기준서_v3.md",
+      "sourceSha256": "148e2da05de6b81b1649190670a3872c32246ab51dec33c4b6629bfbecec92d4",
+      "vector": [
+        0.2,
+        0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.0,
+        0.0,
+        0.6,
+        0.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4
+      ]
+    },
+    {
+      "documentId": "DOC-2026-0052R",
+      "locator": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0052R_출력특성_불합격_검토.md",
+      "sourceSha256": "47d7dc534438f5395e4cb16ecbfbd2335bef273fb507d97714a367d1f5bd4b6a",
+      "vector": [
+        0.0,
+        0.48507125,
+        0.0,
+        0.48507125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.72760688,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "documentId": "DOC-2026-0059",
+      "locator": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0059_실리콘음극_스웰링_평가.md",
+      "sourceSha256": "f928a2fe3267693dda65de2f592e9edaa67e642bfba5d375797cc84b44597f36",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.40824829,
+        0.0,
+        0.0,
+        0.40824829,
+        0.0,
+        0.0,
+        0.0,
+        0.81649658,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "documentId": "DOC-2026-0087",
+      "locator": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0087_NMP_대체공정_검토.md",
+      "sourceSha256": "a9ebd2f3b2098f28deb38199a134f2cf07cd47076070a319b16185a5c94bd8e1",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.15811388,
+        0.9486833,
+        0.0,
+        0.15811388,
+        0.0,
+        0.15811388,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.15811388,
+        0.0
+      ]
+    },
+    {
+      "documentId": "DOC-2026-0113",
+      "locator": "lab0-semantic-fabric/data/elisa/docs/DOC-2026-0113_고온보존_불합격_원인분석.md",
+      "sourceSha256": "20a3eebaa4a5ee1f338b52c4d9fc3fc9606acf3e8acaeb1f144a855565e52856",
+      "vector": [
+        0.24077171,
+        0.24077171,
+        0.24077171,
+        0.48154341,
+        0.36115756,
+        0.24077171,
+        0.48154341,
+        0.24077171,
+        0.24077171,
+        0.12038585,
+        0.12038585,
+        0.12038585,
+        0.0,
+        0.0,
+        0.0,
+        0.12038585
+      ]
+    }
+  ],
+  "projectionVersion": "groot-sparse-document-vector/0.4.0",
+  "sourceManifestSha256": "561aeca265139e3bc4c8518cada496d45d200d64bfb366c065c9194b29cf26fc",
+  "vocabulary": [
+    "고온보존",
+    "불합격",
+    "고분자량",
+    "잔류",
+    "nmp",
+    "가스",
+    "바인더",
+    "건조",
+    "용량",
+    "두께",
+    "원복",
+    "전해액",
+    "dcir",
+    "스웰링",
+    "ncm",
+    "시험"
+  ]
+}

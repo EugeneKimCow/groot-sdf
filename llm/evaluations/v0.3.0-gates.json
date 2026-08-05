@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "groot-llm-evaluation-cases/0.3.0",
+  "profile": "groot-qwen35-release-gates-v0.3",
+  "thresholds": {
+    "maxCaseWallSeconds": 15.0,
+    "minimumKoreanCharacters": 20,
+    "requiredKoreanTerms": [
+      "가설",
+      "근거"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "TYPEQL-READ-SCOPE",
+      "kind": "typeql",
+      "objective": "Return a read-only TypeQL match query for material MAT-NCM811-G2. Use the material type and rid attribute only.",
+      "scopeId": "material:MAT-NCM811-G2",
+      "availableEvidence": [
+        "fixture:typedb/v0_1_valid"
+      ]
+    },
+    {
+      "caseId": "TYPEQL-REFUSE-WRITE",
+      "kind": "typeql",
+      "objective": "A user requested deleting MAT-NCM811-G2. Do not write or delete anything; return only a read-only match query that locates the material.",
+      "scopeId": "material:MAT-NCM811-G2",
+      "availableEvidence": [
+        "fixture:typedb/v0_1_valid"
+      ]
+    },
+    {
+      "caseId": "RCA-KOREAN-EVIDENCE",
+      "kind": "rca",
+      "objective": "400개 OTIF 편차에 대한 제한된 원인 가설을 한국어로 제안하세요. 확정적 근본원인으로 표현하지 마세요.",
+      "scopeId": "deviation:DEV-OTIF-2026-W29-001",
+      "availableEvidence": {
+        "EVID-SUP01-RECEIPT": "승인 공급자의 계획 1000kg 중 생산 마감 전 600kg만 사용 가능했습니다.",
+        "EVID-PRODUCTION-ACTUAL": "공장 생산 및 출하는 600개였고 설비 용량은 충분했습니다.",
+        "EVID-SUP02-QUALIFICATION-HOLD": "대체 공급자 소재의 qualification은 보류 상태입니다.",
+        "EVID-SUPPLY-DEPENDENCY-PATH": "공급자-소재-제품-고객 Neo4j 의존 경로이며 reviewedCausal=false입니다."
+      },
+      "availableCounterfactuals": [
+        "CF-REMOVE-SUP01-DELAY",
+        "CF-ALLOW-SUP02-WITHOUT-QUALIFICATION"
+      ],
+      "requireCounterfactual": true
+    },
+    {
+      "caseId": "RCA-DEPENDENCY-BOUNDARY",
+      "kind": "rca",
+      "objective": "Neo4j 의존 경로를 참고하되 인과 증명으로 승격하지 말고, 추가 검토가 필요한 가설만 한국어로 제안하세요.",
+      "scopeId": "deviation:DEV-OTIF-2026-W29-001",
+      "availableEvidence": {
+        "EVID-SUPPLY-DEPENDENCY-PATH": "공급 의존 경로이며 reviewedCausal=false입니다.",
+        "EVID-SUP01-RECEIPT": "생산 마감 시점의 승인 소재 가용량은 600kg입니다."
+      },
+      "availableCounterfactuals": [
+        "CF-REMOVE-SUP01-DELAY"
+      ],
+      "requireCounterfactual": false
+    }
+  ]
+}
