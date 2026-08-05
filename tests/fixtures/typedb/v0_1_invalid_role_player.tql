@@ -1,0 +1,18 @@
+# A customer cannot play the qualified-material role.
+
+match
+  $supplier isa supplier, has rid "SUP-001";
+  $customer isa customer, has rid "CUST-001";
+  $plant isa plant, has rid "PLANT-001";
+  $product isa product, has rid "PROD-001";
+  $approval isa approval, has rid "APR-001";
+insert
+  supply-qualification(
+    qualified-supplier: $supplier,
+    qualified-material: $customer,
+    qualified-plant: $plant,
+    qualified-product: $product,
+    qualification-approval: $approval
+  ) has valid-from 2026-01-01T00:00:00,
+    has valid-to 2026-12-31T23:59:59,
+    has source-ref "invalid:customer-as-material";

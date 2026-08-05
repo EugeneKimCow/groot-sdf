@@ -1,0 +1,9 @@
+material_id,property,value,unit,method
+MDS-MAT-0001,방전용량,205,mAh/g,0.1C 초기
+MDS-MAT-0001,D50,11.2,um,PSA
+MDS-MAT-0002,방전용량,208,mAh/g,0.1C 초기
+MDS-MAT-0003,방전용량,158,mAh/g,0.1C 초기
+MDS-MAT-0004,방전용량,355,mAh/g,0.1C 초기
+MDS-MAT-0005,방전용량,1450,mAh/g,0.1C 초기
+MDS-MAT-0007,중량평균분자량,1100000,g/mol,GPC
+MDS-MAT-0006,중량평균분자량,700000,g/mol,GPC

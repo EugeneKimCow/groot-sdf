@@ -1,0 +1,3 @@
+# Legacy source fixtures are provenance-controlled byte snapshots.
+# Keep their exact bytes and avoid text normalization or textual diffs.
+sources/raw/** binary

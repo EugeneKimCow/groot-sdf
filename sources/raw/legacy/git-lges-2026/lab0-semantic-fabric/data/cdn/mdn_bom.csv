@@ -1,0 +1,5 @@
+mdn_id,component_type,component_ref,qty,note
+MDN-1101,셀,DN-C-2403,30,직렬 30S 기준 검토
+MDN-1101,BMS,사급(별도),1,실습 범위 외
+MDN-1102,셀,DN-C-2401,12,직렬 12S 기준 검토
+MDN-1102,BMS,사급(별도),1,실습 범위 외

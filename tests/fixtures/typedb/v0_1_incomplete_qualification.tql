@@ -1,0 +1,16 @@
+# A qualification is invalid without its approval role player.
+
+match
+  $supplier isa supplier, has rid "SUP-001";
+  $material isa material, has rid "MAT-001";
+  $plant isa plant, has rid "PLANT-001";
+  $product isa product, has rid "PROD-001";
+insert
+  supply-qualification(
+    qualified-supplier: $supplier,
+    qualified-material: $material,
+    qualified-plant: $plant,
+    qualified-product: $product
+  ) has valid-from 2026-01-01T00:00:00,
+    has valid-to 2026-12-31T23:59:59,
+    has source-ref "invalid:missing-approval";

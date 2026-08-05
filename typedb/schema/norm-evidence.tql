@@ -1,0 +1,42 @@
+# GROOT norm, authority, decision, and evidence seed.
+# Application and regression gates additionally enforce that active norms carry signatures.
+
+define
+
+attribute signature-value value string;
+attribute signed-at value datetime;
+attribute decided-at value datetime;
+attribute snapshot-sha256 value string;
+attribute evidence-kind value string;
+
+entity authority,
+    owns rid @key, owns name,
+    plays norm-signature:signer;
+
+entity norm,
+    owns rid @key, owns version-code, owns status, owns valid-from, owns valid-to,
+    plays norm-signature:signed-norm,
+    plays norm-application:applied-norm;
+
+entity evidence,
+    owns rid @key, owns evidence-kind, owns source-ref, owns snapshot-sha256,
+    plays decision-evidence:supporting-evidence;
+
+entity decision,
+    owns rid @key, owns status, owns decided-at,
+    plays decision-evidence:evidenced-decision,
+    plays norm-application:governed-decision;
+
+relation norm-signature
+    relates signed-norm @card(1),
+    relates signer @card(1),
+    owns signature-value @card(1),
+    owns signed-at @card(1);
+
+relation norm-application
+    relates applied-norm @card(1),
+    relates governed-decision @card(1);
+
+relation decision-evidence
+    relates evidenced-decision @card(1),
+    relates supporting-evidence @card(1);

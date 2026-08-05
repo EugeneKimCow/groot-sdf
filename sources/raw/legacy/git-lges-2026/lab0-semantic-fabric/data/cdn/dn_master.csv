@@ -1,0 +1,4 @@
+dn_id,cell_name,form_factor,chemistry,application,target_product_anchor,owner,current_rev,status
+DN-C-2401,PCV-N78,파우치,NCM,상용차 EV,상용차 EV 파우치 라인업(Commercial EV Catalog 2026),박선우 책임,C,개발중
+DN-C-2402,CYL-46N,원통형(46파이),NCM,상용차·승용 EV,46-시리즈 원통형 라인업(Commercial EV Catalog 2026),이재현 책임,A,개발중
+DN-C-2403,LGC-LFP60,파우치 롱셀,LFP,그리드 ESS,JF2 LFP 컨테이너 솔루션(Grid-scale ESS Catalog 2025),김도윤 수석,A,개발중

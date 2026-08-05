@@ -1,0 +1,8 @@
+# An external identity must include both role players and governed provenance.
+
+match
+  $material isa material, has rid "MAT-001";
+insert
+  external-identity(canonical: $material)
+    has mapping-version "invalid-map",
+    has source-ref "invalid:missing-external-record";

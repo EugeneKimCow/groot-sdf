@@ -1,0 +1,8 @@
+# A signature relation is invalid without an authority in the signer role.
+
+match
+  $norm isa norm, has rid "NORM-SCM-001";
+insert
+  norm-signature(signed-norm: $norm)
+    has signature-value "ed25519:orphan-signature",
+    has signed-at 2026-01-02T00:00:00;
