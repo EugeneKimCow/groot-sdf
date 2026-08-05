@@ -27,24 +27,22 @@ disposable projections, not competing sources of truth.
 
 ## Current milestone
 
-The v0.1 release candidate establishes:
+The v0.2 release candidate adds AAS interoperability to the v0.1 semantic core:
 
-- the GROOT manifesto and project charter;
-- ontology requirements and initial competency questions;
-- storage, trust, and authority boundaries;
-- a TypeDB 3.x schema seed with canonical identity, n-ary qualification, lineage,
-  norms, signatures, decisions, and evidence;
-- executable contract tests for signed norm activation and generated-query safety;
-- server-analyzed, digest-bound parse, schema, scope, fixture, and read-only query gates;
-- a trusted norm activation repository that atomically records status and signature;
-- local infrastructure definitions for PostgreSQL, TypeDB, Neo4j, and an optional
-  Eclipse BaSyx AAS environment.
+- IDTA AAS metamodel and AASX 3.2.0 offline validation;
+- the IDTA 02003 Technical Data 2.0.1 profile;
+- Eclipse BaSyx 2.0.0-milestone-15 repository round trips;
+- versioned AAS-to-GROOT identity and technical-property mappings;
+- explicit `approved`, `unresolved`, and `stale` assertion states;
+- TypeDB package, submodel, semantic-ID, mapping, and hash provenance;
+- a reproducible Neo4j projection that never promotes a dependency path to causal proof;
+- locked, executable CQ-01, CQ-06, and CQ-07 answers.
 
 No S&OP result in this milestone is a live result. Scenario data and agents arrive in
 later releases.
 
 Release evidence and explicit exclusions are recorded in
-[`docs/releases/v0.1.0.md`](docs/releases/v0.1.0.md).
+[`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md).
 
 ## Quick start
 
@@ -66,17 +64,21 @@ baseline. Creating the environment explicitly with `python3.12` keeps local and 
 behavior aligned. See [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) for the phased
 delivery plan and verification gates.
 
-Start the optional AAS repository profile:
+Start and verify the AAS repository and derived Neo4j projection:
 
 ```bash
 make aas-up
+make test-basyx
+make neo4j-up
+make test-neo4j
+make projection-build
 ```
 
-The first commands intentionally do not load sample data. Data, AAS packages, and
-golden RCA scenarios will be introduced behind versioned loaders and regression
-gates.
+The integration tests upsert only the synthetic v0.2 AAS fixture. They do not load
+live enterprise data. `projection-build` regenerates the committed projection solely
+from the immutable AASX package and versioned mapping catalog.
 
-For the current v0.1 TypeDB work, start and verify only the semantic service:
+Start and verify the semantic service:
 
 ```bash
 make typedb-up
@@ -102,7 +104,7 @@ are intentionally excluded.
 ## Planned releases
 
 - **v0.1 — Typed Semantic Core:** TypeDB schema, constraints, functions, invalid-data tests.
-- **v0.2 — AAS Interoperability:** BaSyx, AASX/JSON, standard submodels, AAS-to-GROOT mapping.
+- **v0.2 — AAS Interoperability:** BaSyx, AASX/JSON, IDTA Technical Data, governed mapping.
 - **v0.3 — S&OP RCA Agent:** deviation scope, causal hypotheses, counterfactual tests, evidence.
 - **v0.4 — R&D Agent and Build-vs-Buy:** engineering change risk and Palantir comparison.
 

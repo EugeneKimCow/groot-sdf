@@ -1,0 +1,48 @@
+# AAS package, submodel, mapping, and grounded assertion provenance — v0.2.
+# This module sorts after the v0.1 core modules because it extends material.
+
+define
+
+attribute content-sha256 value string;
+attribute environment-sha256 value string;
+attribute package-format value string;
+attribute element-path value string;
+attribute property-value value string;
+attribute unit-code value string;
+attribute assertion-kind value string;
+
+entity aas-package,
+    owns rid @key, owns content-sha256, owns environment-sha256,
+    owns package-format, owns mapping-version,
+    plays aas-package-content:source-package;
+
+entity aas-submodel,
+    owns rid @key, owns external-id, owns semantic-id, owns version-code,
+    plays aas-package-content:contained-submodel,
+    plays aas-submodel-assertion:assertion-submodel;
+
+entity aas-assertion,
+    owns rid @key, owns semantic-id, owns element-path, owns property-value,
+    owns status, owns mapping-version, owns source-ref,
+    plays aas-submodel-assertion:contained-assertion,
+    plays grounded-technical-assertion:source-assertion;
+
+material plays grounded-technical-assertion:grounded-material;
+
+relation aas-package-content
+    relates source-package @card(1),
+    relates contained-submodel @card(1),
+    owns source-ref @card(1);
+
+relation aas-submodel-assertion
+    relates assertion-submodel @card(1),
+    relates contained-assertion @card(1),
+    owns source-ref @card(1);
+
+relation grounded-technical-assertion
+    relates source-assertion @card(1),
+    relates grounded-material @card(1),
+    owns assertion-kind @card(1),
+    owns unit-code,
+    owns mapping-version @card(1),
+    owns source-ref @card(1);

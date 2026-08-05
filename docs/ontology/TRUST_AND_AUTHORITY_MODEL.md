@@ -26,6 +26,11 @@ observed or extracted
 → active
 ```
 
+For AAS mapping, `unresolved` and `stale` are terminal review states for the current
+mapping run, not weaker forms of approval. They retain package and semantic provenance
+but cannot participate in `grounded-technical-assertion` until a new reviewed mapping
+version resolves them.
+
 ## Agent boundary
 
 Agents may:

@@ -15,6 +15,8 @@ from typedb.driver import Credentials, DriverOptions, DriverTlsConfig, TypeDB
 from typedb.driver import TransactionType
 
 from groot.contracts import NormRecord, NormStatus
+from groot.aas import AasPackageValidator
+from groot.aas_mapping import AasMapper
 from groot.query_safety import (
     FixtureApproval,
     ScopeApproval,
@@ -22,6 +24,7 @@ from groot.query_safety import (
     query_sha256,
 )
 from groot.typedb_norms import NormActivationRepository
+from groot.typedb_aas import AasTypeDBRepository
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -200,6 +203,111 @@ class TypeDBSchemaIntegrationTests(unittest.TestCase):
             "successor_rid",
         )
         self.assertEqual({rid for (rid,) in rows}, {"PLAN-002", "PLAN-003"})
+
+    def test_v0_2_aas_grounding_preserves_provenance_and_resolution(self) -> None:
+        document = AasPackageValidator(
+            PROJECT_ROOT / "aas/schema/aas-v3.2.0.json"
+        ).load_and_validate(
+            PROJECT_ROOT / "aas/packages/v0.2.0/supplier-cell-material.aasx"
+        )
+        batch = AasMapper(PROJECT_ROOT / "aas/mappings/v0.2.0.json").map(document)
+        AasTypeDBRepository(self.driver, self.database).ingest(batch)
+
+        identities = self._query_values(
+            """
+            match
+              $material isa material, has rid "MAT-NCM811-G2";
+              $identity isa external-identity,
+                links (canonical: $material, external: $external),
+                has mapping-version $mapping_version;
+              $external has source-system $source_system, has external-id $external_id;
+            select $source_system, $external_id, $mapping_version;
+            """,
+            "source_system",
+            "external_id",
+            "mapping_version",
+        )
+        self.assertEqual(
+            {(system, external_id) for system, external_id, _ in identities},
+            {
+                ("aas", "urn:groot:asset:material:ncm811-g2"),
+                ("document", "DOC-2026-0052R:HB-N81C"),
+                ("erp", "ITM-100341"),
+                ("plm", "MDS-MAT-0001"),
+                ("qms", "SPEC-DCIR-02"),
+            },
+        )
+        self.assertEqual(
+            {version for _, _, version in identities},
+            {"groot-aas-mapping/0.2.0"},
+        )
+
+        grounded = self._query_values(
+            """
+            match
+              $package isa aas-package,
+                has content-sha256 $package_sha256,
+                has mapping-version $mapping_version;
+              $package_link isa aas-package-content,
+                links (source-package: $package, contained-submodel: $submodel);
+              $submodel isa aas-submodel,
+                has external-id $submodel_id,
+                has semantic-id $submodel_semantic_id;
+              $submodel_link isa aas-submodel-assertion,
+                links (assertion-submodel: $submodel, contained-assertion: $assertion);
+              $assertion isa aas-assertion,
+                has status "approved",
+                has semantic-id $property_semantic_id,
+                has property-value $value;
+              $grounding isa grounded-technical-assertion,
+                links (source-assertion: $assertion, grounded-material: $material);
+              $material has rid "MAT-NCM811-G2";
+            select $package_sha256, $mapping_version, $submodel_id,
+                   $submodel_semantic_id, $property_semantic_id, $value;
+            """,
+            "package_sha256",
+            "mapping_version",
+            "submodel_id",
+            "submodel_semantic_id",
+            "property_semantic_id",
+            "value",
+        )
+        self.assertEqual(
+            grounded,
+            [
+                (
+                    batch.package_sha256,
+                    "groot-aas-mapping/0.2.0",
+                    "urn:groot:submodel:technical-data:ncm811-g2",
+                    "0173-1#01-AHX837#002",
+                    "urn:groot:semantic:material:specific-capacity",
+                    "205",
+                )
+            ],
+        )
+
+        unresolved = self._query_values(
+            """
+            match
+              $assertion isa aas-assertion,
+                has status "unresolved",
+                has rid $assertion_rid;
+            select $assertion_rid;
+            """,
+            "assertion_rid",
+        )
+        grounded_ids = self._query_values(
+            """
+            match
+              $grounding isa grounded-technical-assertion,
+                links (source-assertion: $assertion);
+              $assertion has rid $assertion_rid;
+            select $assertion_rid;
+            """,
+            "assertion_rid",
+        )
+        self.assertEqual(len(unresolved), 1)
+        self.assertTrue(set(unresolved).isdisjoint(grounded_ids))
 
     def test_active_norm_authorization_requires_signature_evidence(self) -> None:
         rows = self._query_values(
