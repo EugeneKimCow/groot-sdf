@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "environmentSha256": "a2b2b8f76f5f3bdb70c99248f5281be15f68613a847dccde3a9a76ec1fc8bce7",
+      "format": "json",
+      "path": "supplier-cell-material.json",
+      "sha256": "a2b2b8f76f5f3bdb70c99248f5281be15f68613a847dccde3a9a76ec1fc8bce7"
+    },
+    {
+      "environmentSha256": "a2b2b8f76f5f3bdb70c99248f5281be15f68613a847dccde3a9a76ec1fc8bce7",
+      "format": "aasx",
+      "path": "supplier-cell-material.aasx",
+      "sha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+    }
+  ],
+  "mappingSha256": "41520d12d3ab6148c5ebdb364c28e5e9abcc57458ec04425fb711499bed1542e",
+  "mappingVersion": "groot-aas-mapping/0.2.0",
+  "metamodelVersion": "3.2.0",
+  "submodelProfiles": [
+    "IDTA 02003 Technical Data 2.0.1"
+  ]
+}

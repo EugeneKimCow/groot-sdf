@@ -2,7 +2,7 @@
 
 - **Status:** Active
 - **Started:** 2026-08-04
-- **Current release:** v0.1 — Typed Semantic Core release candidate
+- **Current release:** v0.2 — AAS Interoperability release candidate
 - **Primary scenario:** Evidence-backed S&OP root-cause analysis
 
 This document turns the mission and release gates in `PROJECT_CHARTER.md` into an
@@ -101,6 +101,20 @@ Exit criteria:
 - stale or unresolved AAS assertions cannot silently become approved facts;
 - deleting and rebuilding a projection yields the same content for the same inputs.
 
+Delivered baseline:
+
+- AAS metamodel and AASX package format IDTA 3.2.0 are pinned with an offline
+  normative JSON Schema;
+- IDTA 02003 Technical Data 2.0.1 is the selected submodel profile;
+- Eclipse BaSyx 2.0.0-milestone-15 stores and returns the validated environment;
+- JSON and deterministic AASX fixtures are byte-locked by SHA-256 manifests;
+- mappings emit `approved`, `unresolved`, or `stale` states and only approved,
+  identity-grounded assertions enter the TypeDB fact relation;
+- the Neo4j projection includes source, mapping, and projection versions on every
+  record and produces an identical fingerprint after deletion and rebuild;
+- locked CQ-01, CQ-06, and CQ-07 answers execute without treating a graph path as
+  causal proof.
+
 ## Phase 3 — v0.3 S&OP RCA vertical slice
 
 **Goal:** Produce one replayable S&OP root-cause assessment from a locked synthetic
@@ -143,15 +157,15 @@ Exit criteria:
 
 ## Immediate backlog
 
-The next work should remain focused on v0.1:
+The v0.2 work packages are complete:
 
-1. [x] Establish and verify the Python 3.12 `.venv` baseline.
-2. [x] Start TypeDB only and test the schema loader against a fresh database.
-3. [x] Replace schema source-text checks with live parse/load and behavior tests while
-   retaining fast unit tests.
-4. [x] Add the first valid/invalid identity, qualification, norm, and lineage fixtures.
-5. [x] Add a CI workflow that runs unit tests and a clearly isolated TypeDB integration job.
-6. [x] Record query-safety and norm-activation authority boundaries in ADR-002.
+1. [x] Pin AAS metamodel, AASX, Technical Data, and BaSyx versions.
+2. [x] Validate immutable JSON/AASX fixtures offline and through BaSyx.
+3. [x] Preserve package, submodel, semantic-ID, mapping, and hash provenance.
+4. [x] Fail closed for stale, unknown, or identity-unresolved assertions.
+5. [x] Rebuild the Neo4j projection deterministically from authoritative inputs.
+6. [x] Lock and execute CQ-01, CQ-06, and CQ-07 answers.
+7. [x] Run unit, TypeDB, BaSyx, and Neo4j gates in CI.
 
 ## Definition of done
 

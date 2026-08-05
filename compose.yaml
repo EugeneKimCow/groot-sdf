@@ -40,10 +40,15 @@ services:
       retries: 20
 
   aas-environment:
-    image: eclipsebasyx/aas-environment:2.0.0-milestone-05
+    image: eclipsebasyx/aas-environment:2.0.0-milestone-15
     profiles: ["aas"]
     ports:
       - "8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health | grep -q 'UP'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 
 volumes:
   groot-postgres:

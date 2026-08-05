@@ -1,0 +1,126 @@
+{
+  "assetAdministrationShells": [
+    {
+      "assetInformation": {
+        "assetKind": "Type",
+        "globalAssetId": "urn:groot:asset:material:ncm811-g2",
+        "specificAssetIds": [
+          {
+            "name": "SupplierGrade",
+            "value": "HB-N81C"
+          }
+        ]
+      },
+      "id": "urn:groot:aas:material:ncm811-g2",
+      "idShort": "NCM811G2Shell",
+      "modelType": "AssetAdministrationShell",
+      "submodels": [
+        {
+          "keys": [
+            {
+              "type": "Submodel",
+              "value": "urn:groot:submodel:technical-data:ncm811-g2"
+            }
+          ],
+          "referredSemanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "0173-1#01-AHX837#002"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "type": "ModelReference"
+        }
+      ]
+    }
+  ],
+  "submodels": [
+    {
+      "administration": {
+        "createdAt": "2026-07-15T00:00:00Z",
+        "revision": "0",
+        "templateId": "https://admin-shell.io/idta/SubmodelTemplate/TechnicalData/2/0",
+        "updatedAt": "2026-08-01T00:00:00Z",
+        "version": "2"
+      },
+      "id": "urn:groot:submodel:technical-data:ncm811-g2",
+      "idShort": "TechnicalData",
+      "kind": "Instance",
+      "modelType": "Submodel",
+      "semanticId": {
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "0173-1#01-AHX837#002"
+          }
+        ],
+        "type": "ExternalReference"
+      },
+      "submodelElements": [
+        {
+          "idShort": "TechnicalPropertyAreas",
+          "modelType": "SubmodelElementList",
+          "semanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "0173-1#02-ABK163#002"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "typeValueListElement": "SubmodelElementCollection",
+          "value": [
+            {
+              "idShort": "CathodeMaterialProperties",
+              "modelType": "SubmodelElementCollection",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "https://admin-shell.io/SMT/General/Arbitrary"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "value": [
+                {
+                  "idShort": "SpecificCapacity",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:groot:semantic:material:specific-capacity"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "value": "205",
+                  "valueType": "xs:double"
+                },
+                {
+                  "idShort": "SupplierInternalGrade",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:supplier:hanbit:semantic:internal-grade"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "value": "HB-N81C",
+                  "valueType": "xs:string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

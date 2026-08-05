@@ -1,8 +1,9 @@
 # Initial Competency Questions
 
-These questions define the first ontology contract. Expected answers and locked
-fixtures will be added with the scenario dataset; changing an expected answer will
-require an ADR and version bump.
+These questions define the first ontology contract. CQ-01, CQ-06, and CQ-07 now have
+locked v0.2 answers in `tests/gold/v0.2.0-competency-answers.json`; the remaining
+answers arrive with their scenario releases. Changing a locked expected answer
+requires an ADR and version bump.
 
 | ID | Question | Required planes |
 |---|---|---|

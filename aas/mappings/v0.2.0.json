@@ -1,0 +1,57 @@
+{
+  "asOf": "2026-08-05T00:00:00Z",
+  "identityMappings": [
+    {
+      "aasGlobalAssetId": "urn:groot:asset:material:ncm811-g2",
+      "canonicalName": "NCM811-G2",
+      "canonicalRid": "MAT-NCM811-G2",
+      "identifiers": [
+        {
+          "externalId": "MDS-MAT-0001",
+          "sourceRef": "legacy:mds/materials.csv#MDS-MAT-0001",
+          "sourceSystem": "plm"
+        },
+        {
+          "externalId": "ITM-100341",
+          "sourceRef": "legacy:mds/item_master.csv#ITM-100341",
+          "sourceSystem": "erp"
+        },
+        {
+          "externalId": "SPEC-DCIR-02",
+          "sourceRef": "legacy:elisa/test_specs.csv#SPEC-DCIR-02",
+          "sourceSystem": "qms"
+        },
+        {
+          "externalId": "DOC-2026-0052R:HB-N81C",
+          "sourceRef": "legacy:elisa/docs/DOC-2026-0052R",
+          "sourceSystem": "document"
+        }
+      ]
+    }
+  ],
+  "mappingVersion": "groot-aas-mapping/0.2.0",
+  "metamodelVersion": "3.2.0",
+  "propertyMappings": [
+    {
+      "predicate": "specific-capacity",
+      "semanticId": "urn:groot:semantic:material:specific-capacity",
+      "unit": "mAh/g"
+    }
+  ],
+  "supplyDependencies": [
+    {
+      "materialRid": "MAT-NCM811-G2",
+      "reviewedCausal": false,
+      "sourceRef": "legacy:mds/item_master.csv#ITM-100341",
+      "supplierRid": "SUP-HANBIT"
+    }
+  ],
+  "submodelProfiles": [
+    {
+      "name": "IDTA 02003 Technical Data",
+      "minimumUpdatedAt": "2026-07-01T00:00:00Z",
+      "semanticId": "0173-1#01-AHX837#002",
+      "version": "2.0.1"
+    }
+  ]
+}

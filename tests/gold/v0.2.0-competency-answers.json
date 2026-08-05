@@ -1,0 +1,23 @@
+{
+  "CQ-01": {
+    "aas": "urn:groot:asset:material:ncm811-g2",
+    "canonical": "MAT-NCM811-G2",
+    "document": "DOC-2026-0052R:HB-N81C",
+    "erp": "ITM-100341",
+    "plm": "MDS-MAT-0001",
+    "qms": "SPEC-DCIR-02"
+  },
+  "CQ-06": {
+    "assertionStatus": "approved",
+    "mappingVersion": "groot-aas-mapping/0.2.0",
+    "propertySemanticId": "urn:groot:semantic:material:specific-capacity",
+    "submodelId": "urn:groot:submodel:technical-data:ncm811-g2",
+    "submodelSemanticId": "0173-1#01-AHX837#002",
+    "value": "205"
+  },
+  "CQ-07": {
+    "causalClaim": false,
+    "classification": "dependency-only",
+    "edgeKind": "supply-dependency"
+  }
+}

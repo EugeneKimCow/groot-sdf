@@ -1,0 +1,210 @@
+{
+  "edges": [
+    {
+      "edge_id": "identifies:external:aas:urn:groot:asset:material:ncm811-g2:MAT-NCM811-G2",
+      "kind": "identifies",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "aas:urn:groot:aas:material:ncm811-g2",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      },
+      "source": "external:aas:urn:groot:asset:material:ncm811-g2",
+      "target": "MAT-NCM811-G2"
+    },
+    {
+      "edge_id": "identifies:external:document:DOC-2026-0052R:HB-N81C:MAT-NCM811-G2",
+      "kind": "identifies",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:elisa/docs/DOC-2026-0052R",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      },
+      "source": "external:document:DOC-2026-0052R:HB-N81C",
+      "target": "MAT-NCM811-G2"
+    },
+    {
+      "edge_id": "identifies:external:erp:ITM-100341:MAT-NCM811-G2",
+      "kind": "identifies",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:mds/item_master.csv#ITM-100341",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      },
+      "source": "external:erp:ITM-100341",
+      "target": "MAT-NCM811-G2"
+    },
+    {
+      "edge_id": "identifies:external:plm:MDS-MAT-0001:MAT-NCM811-G2",
+      "kind": "identifies",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:mds/materials.csv#MDS-MAT-0001",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      },
+      "source": "external:plm:MDS-MAT-0001",
+      "target": "MAT-NCM811-G2"
+    },
+    {
+      "edge_id": "identifies:external:qms:SPEC-DCIR-02:MAT-NCM811-G2",
+      "kind": "identifies",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:elisa/test_specs.csv#SPEC-DCIR-02",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      },
+      "source": "external:qms:SPEC-DCIR-02",
+      "target": "MAT-NCM811-G2"
+    },
+    {
+      "edge_id": "supply-dependency:SUP-HANBIT:MAT-NCM811-G2",
+      "kind": "supply-dependency",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "reviewedCausal": false,
+        "sourceRef": "legacy:mds/item_master.csv#ITM-100341",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      },
+      "source": "SUP-HANBIT",
+      "target": "MAT-NCM811-G2"
+    },
+    {
+      "edge_id": "technical-property:AAS-ASSERT-5e3757b6ef9c3a5c7f6b4352:MAT-NCM811-G2",
+      "kind": "grounded-technical-property",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "predicate": "specific-capacity",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "unit": "mAh/g"
+      },
+      "source": "AAS-ASSERT-5e3757b6ef9c3a5c7f6b4352",
+      "target": "MAT-NCM811-G2"
+    }
+  ],
+  "mappingVersion": "groot-aas-mapping/0.2.0",
+  "nodes": [
+    {
+      "kind": "aas-assertion",
+      "node_id": "AAS-ASSERT-5e3757b6ef9c3a5c7f6b4352",
+      "properties": {
+        "elementPath": "TechnicalPropertyAreas.CathodeMaterialProperties.SpecificCapacity",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "semanticId": "urn:groot:semantic:material:specific-capacity",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "status": "approved",
+        "value": "205"
+      }
+    },
+    {
+      "kind": "aas-assertion",
+      "node_id": "AAS-ASSERT-f7c8fa012ed8b76054b06b0c",
+      "properties": {
+        "elementPath": "TechnicalPropertyAreas.CathodeMaterialProperties.SupplierInternalGrade",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "semanticId": "urn:supplier:hanbit:semantic:internal-grade",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "status": "unresolved",
+        "value": "HB-N81C"
+      }
+    },
+    {
+      "kind": "aas-package",
+      "node_id": "AAS-PKG-8adeb1a13d2ee42a5d1b28f4",
+      "properties": {
+        "format": "aasx",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      }
+    },
+    {
+      "kind": "material",
+      "node_id": "MAT-NCM811-G2",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "name": "NCM811-G2",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      }
+    },
+    {
+      "kind": "supplier",
+      "node_id": "SUP-HANBIT",
+      "properties": {
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+      }
+    },
+    {
+      "kind": "external-identifier",
+      "node_id": "external:aas:urn:groot:asset:material:ncm811-g2",
+      "properties": {
+        "externalId": "urn:groot:asset:material:ncm811-g2",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "aas:urn:groot:aas:material:ncm811-g2",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "sourceSystem": "aas"
+      }
+    },
+    {
+      "kind": "external-identifier",
+      "node_id": "external:document:DOC-2026-0052R:HB-N81C",
+      "properties": {
+        "externalId": "DOC-2026-0052R:HB-N81C",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:elisa/docs/DOC-2026-0052R",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "sourceSystem": "document"
+      }
+    },
+    {
+      "kind": "external-identifier",
+      "node_id": "external:erp:ITM-100341",
+      "properties": {
+        "externalId": "ITM-100341",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:mds/item_master.csv#ITM-100341",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "sourceSystem": "erp"
+      }
+    },
+    {
+      "kind": "external-identifier",
+      "node_id": "external:plm:MDS-MAT-0001",
+      "properties": {
+        "externalId": "MDS-MAT-0001",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:mds/materials.csv#MDS-MAT-0001",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "sourceSystem": "plm"
+      }
+    },
+    {
+      "kind": "external-identifier",
+      "node_id": "external:qms:SPEC-DCIR-02",
+      "properties": {
+        "externalId": "SPEC-DCIR-02",
+        "mappingVersion": "groot-aas-mapping/0.2.0",
+        "projectionVersion": "groot-neo4j-projection/0.2.0",
+        "sourceRef": "legacy:elisa/test_specs.csv#SPEC-DCIR-02",
+        "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5",
+        "sourceSystem": "qms"
+      }
+    }
+  ],
+  "projectionVersion": "groot-neo4j-projection/0.2.0",
+  "sourceSnapshotSha256": "8adeb1a13d2ee42a5d1b28f45d1feff77e221aebbcca9bbd522c98023a0a37d5"
+}

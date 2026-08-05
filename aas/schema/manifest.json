@@ -1,0 +1,11 @@
+{
+  "files": [
+    {
+      "path": "aas-v3.2.0.json",
+      "sha256": "ffc64ab21d812d2c80a6065c4c87ab3731dfe4144d75a8d4aa2679752358c21f",
+      "source": "https://raw.githubusercontent.com/admin-shell-io/aas-specs-metamodel/v3.2.0/schemas/json/aas.json"
+    }
+  ],
+  "metamodelVersion": "3.2.0",
+  "release": "IDTA-01001-3-2-0"
+}
