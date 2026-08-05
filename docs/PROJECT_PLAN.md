@@ -2,9 +2,9 @@
 
 - **Status:** Active
 - **Started:** 2026-08-04
-- **Current release candidate:** v0.4.0 — R&D reuse and build-vs-buy
-- **Implementation status:** v0.3.0 and v0.4.0 complete and locally verified;
-  Git tags and GitHub publication pending
+- **Current release candidate:** v0.5.0 — governed query and demonstration
+- **Implementation status:** v0.4.0 locally tagged; v0.5.0 complete and locally
+  verified; remote publication pending
 - **Primary scenario:** Evidence-backed S&OP root-cause analysis
 
 This document turns the mission and release gates in `PROJECT_CHARTER.md` into an
@@ -180,6 +180,39 @@ Delivered baseline:
 - conditional build-vs-buy assessment with official capability sources and no
   unsupported price, benchmark, or universal-winner claim.
 
+## Phase 5 — v0.5 governed query and demonstration
+
+**Goal:** Turn the locked competency answers into a safe, evidence-bearing query
+surface and demonstrate the complete S&OP and R&D paths over reproducible projections.
+
+Work packages:
+
+- expand the explicitly synthetic planning and engineering demonstration dataset;
+- replace the provisional in-memory document projection with reproducible pgvector;
+- bind CQ-01 through CQ-12 to fixed handlers, planes, evidence, and allowlisted values;
+- expose the catalog through a CLI and a loopback-by-default HTTP API;
+- constrain natural-language routing to selection of one catalog ID only;
+- execute S&OP RCA and R&D change-risk end-to-end flows against live data planes.
+
+Exit criteria:
+
+- every CQ executes through the governed service without accepting raw database text;
+- PostgreSQL, TypeDB, Neo4j, and pgvector live checks are exercised collectively;
+- rebuilding each derived projection yields its declared fingerprint;
+- both flows reproduce their committed expected results offline and pass live;
+- LLM intent routing passes the committed evaluation without gaining parameter,
+  query-generation, action, or approval authority.
+
+Delivered baseline:
+
+- six plan versions, four planning cases, and three engineering cases in a
+  content-addressed synthetic dataset;
+- pgvector 0.8.2 with a deterministic 16-dimensional local embedding projection;
+- a complete CQ-01–CQ-12 catalog and strict catalog/parameter validation;
+- `groot-query`, `groot-query-api`, and `groot-demo` operator surfaces;
+- four-of-four live Qwen intent-routing gates and deterministic routing by default;
+- two replayable evidence-rich flows with no causal or autonomous promotion.
+
 ## Immediate backlog
 
 The v0.2 work packages are complete:
@@ -215,6 +248,17 @@ The v0.4 work packages are complete:
 6. [x] Publish a source-backed, conditional build-vs-buy assessment.
 7. [x] Bind v0.4 artifacts to a release manifest chained to v0.3.
 
+The v0.5 work packages are complete:
+
+1. [x] Expand the synthetic multi-plan S&OP and R&D demonstration dataset.
+2. [x] Add and verify the reproducible pgvector derived projection.
+3. [x] Bind all 12 competency questions to fixed handlers and allowlisted scope.
+4. [x] Add governed CLI and local HTTP API surfaces.
+5. [x] Keep natural-language and LLM routing inside a catalog-only intent boundary.
+6. [x] Execute live PostgreSQL, TypeDB, Neo4j, and pgvector verification.
+7. [x] Reproduce the S&OP RCA and R&D change-risk demonstration flows.
+8. [x] Bind the v0.5 inputs, schemas, expected results, and evaluation by SHA-256.
+
 The v0.3 scenario is `SOP-2026-W29-SUPPLIER-DELAY`. Its replay manifest binds
 the synthetic input, immutable legacy-source manifest, and locked RCA evaluation by
 SHA-256. Deterministic regression tests reproduce the 400-module deviation, eliminate
@@ -223,6 +267,10 @@ causal claims, and reject the numerically sufficient but unqualified alternative
 
 The v0.4 scenario is `RND-2026-014-H2-REINTRODUCTION`. It reproduces a historical
 failure-condition match but deliberately leaves cross-design causality unresolved.
+
+The v0.5 demonstration adds `SOP-RCA-END-TO-END` and
+`RD-CHANGE-RISK-END-TO-END`. These orchestrate existing reviewed answers and new
+unreviewed synthetic cases; they do not modify the locked golden root causes.
 
 ## Definition of done
 
@@ -240,6 +288,8 @@ A work item is done only when:
 - production-scale streaming or sensor ingestion;
 - autonomous operational actions;
 - tuning Neo4j or vector retrieval before reproducible source mappings exist;
-- claiming live-enterprise performance from synthetic scenarios.
-- tagging and publishing v0.3.0/v0.4.0 until the user approves the assembled local
-  change set and Git history.
+- claiming live-enterprise performance from synthetic scenarios;
+- arbitrary LLM-generated SQL, TypeQL, or Cypher in the governed query API;
+- production authentication, TLS termination, rate limiting, and multi-tenant policy;
+- ingesting live enterprise data before source-specific governance is approved;
+- publishing local v0.4.0 and v0.5.0 release state to GitHub until explicitly requested.

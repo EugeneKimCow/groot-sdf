@@ -2,7 +2,7 @@ name: groot
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:0.8.2-pg16-bookworm
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-groot}
       POSTGRES_USER: ${POSTGRES_USER:-groot}

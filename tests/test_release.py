@@ -13,6 +13,9 @@ EXPECTED_V0_3_RELEASE_SHA256 = (
 EXPECTED_V0_4_RELEASE_SHA256 = (
     "c68afc18093b6d356f3586c410d640a20dcc733f9f6404ab67a17e4352800d82"
 )
+EXPECTED_V0_5_RELEASE_SHA256 = (
+    "32472cdcbf7f395dc85fa894ae183903d6581290b377e94a0f7574a8d0a03452"
+)
 
 
 class ReleaseManifestTests(unittest.TestCase):
@@ -43,6 +46,19 @@ class ReleaseManifestTests(unittest.TestCase):
             if item["role"] == "parent-release-manifest"
         )
         self.assertEqual(parent["path"], "releases/v0.3.0/manifest.json")
+
+    def test_v0_5_release_chains_to_v0_4_and_prohibits_raw_queries(self) -> None:
+        release = load_release_manifest(
+            PROJECT_ROOT, "releases/v0.5.0/manifest.json"
+        )
+        self.assertEqual(release.release, "v0.5.0")
+        self.assertEqual(release.digest, EXPECTED_V0_5_RELEASE_SHA256)
+        self.assertEqual(release.payload["gates"]["queryCatalog"], "passed-12-of-12")
+        self.assertEqual(release.payload["gates"]["rawQueryInput"], "prohibited")
+        self.assertEqual(
+            release.payload["gates"]["authorityBoundary"],
+            "no-autonomous-execution",
+        )
 
 
 if __name__ == "__main__":

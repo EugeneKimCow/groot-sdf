@@ -195,6 +195,19 @@ class UntrustedRCAProposal:
     timings: LLMTimings | None
 
 
+@dataclass(frozen=True)
+class UntrustedQueryIntent:
+    """A catalog-selection proposal with no raw-query or execution capability."""
+
+    cq_id: str
+    rationale_ko: str
+    model: str
+    served_model: str
+    response_sha256: str
+    usage: LLMUsage | None
+    timings: LLMTimings | None
+
+
 class JSONTransport(Protocol):
     def post_json(
         self,
@@ -305,6 +318,22 @@ RCA_PROPOSAL_SCHEMA: Mapping[str, Any] = MappingProxyType(
                     },
                 },
             },
+        },
+    }
+)
+
+
+QUERY_INTENT_SCHEMA: Mapping[str, Any] = MappingProxyType(
+    {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["cq_id", "rationale_ko"],
+        "properties": {
+            "cq_id": {
+                "enum": [f"CQ-{number:02d}" for number in range(1, 13)]
+            },
+            "rationale_ko": {"type": "string", "minLength": 1},
         },
     }
 )
@@ -537,6 +566,57 @@ class OpenAICompatibleLLMClient:
             summary_ko=data["summary_ko"],
             dependency_interpretation=data["dependency_interpretation"],
             hypotheses=tuple(hypotheses),
+            model=structured.completion.requested_model,
+            served_model=structured.completion.served_model,
+            response_sha256=structured.completion.response_sha256,
+            usage=structured.completion.usage,
+            timings=structured.completion.timings,
+        )
+
+    def propose_query_intent(
+        self,
+        *,
+        question: str,
+        catalog_questions: Mapping[str, str],
+    ) -> UntrustedQueryIntent:
+        if not question.strip():
+            raise ValueError("query question is required")
+        allowed = {f"CQ-{number:02d}" for number in range(1, 13)}
+        if set(catalog_questions) != allowed:
+            raise ValueError("query intent requires the complete CQ-01 through CQ-12 catalog")
+        if any(not str(value).strip() for value in catalog_questions.values()):
+            raise ValueError("catalog questions must be non-empty")
+        system_message = LLMMessage(
+            "system",
+            "Classify the user's question into exactly one supplied competency "
+            "question ID. Never generate SQL, TypeQL, Cypher, code, parameters, or "
+            "an action. You have no execution or authorization capability. Return "
+            "only the required JSON fields. Explain the classification briefly in "
+            "Korean. The selected ID remains an untrusted intent proposal and the "
+            "application will enforce the catalog and parameter allowlists.",
+        )
+        user_message = LLMMessage(
+            "user",
+            json.dumps(
+                {
+                    "question": question,
+                    "allowed_competency_questions": dict(catalog_questions),
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+            ),
+        )
+        structured = self.propose_structured(
+            (system_message, user_message),
+            schema_name="groot_query_intent",
+            schema=QUERY_INTENT_SCHEMA,
+        )
+        data = structured.data
+        if data["cq_id"] not in catalog_questions:
+            raise LLMContractError("model selected a competency question outside catalog")
+        return UntrustedQueryIntent(
+            cq_id=data["cq_id"],
+            rationale_ko=data["rationale_ko"],
             model=structured.completion.requested_model,
             served_model=structured.completion.served_model,
             response_sha256=structured.completion.response_sha256,

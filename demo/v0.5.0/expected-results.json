@@ -1,0 +1,287 @@
+{
+  "datasetId": "GROOT-DEMO-V0.5",
+  "fingerprint": "e988f84a409bbff2c1c21a23ff5bea5a2b5cdb5cc5039b2aab2626e2edd084ef",
+  "flows": [
+    {
+      "flowId": "SOP-RCA-END-TO-END",
+      "status": "passed",
+      "steps": [
+        {
+          "answerFingerprint": "35fd0288be5e0f93cbc02d29b9aea8d326c2c79e1dddd1b2f3e4ee602fad7cd2",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "informational"
+          },
+          "causalStatus": "scope-only",
+          "cqId": "CQ-02",
+          "evidence": [
+            {
+              "locator": "evidence-ledger/v0.3.0/assessment.json",
+              "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+            },
+            {
+              "locator": "postgres/schema/v0.3-operational.sql",
+              "sha256": "8832e5621896cb580b34b49db9400c8f500a343fa2b7db25b92acea1700687a7"
+            }
+          ],
+          "logicalAsOf": "2026-07-17T09:00:00+09:00",
+          "summaryKo": "지연 영향 범위가 제품·공장·고객·기간으로 확인되었습니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "36042ef0b0bc9bd562b8fe186717a8ac5a301f376c91838d5d492dd2c53aa5f7",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "not-authorized"
+          },
+          "causalStatus": "not-applicable",
+          "cqId": "CQ-03",
+          "evidence": [
+            {
+              "locator": "evidence-ledger/v0.3.0/assessment.json",
+              "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+            }
+          ],
+          "logicalAsOf": "2026-07-17T09:00:00+09:00",
+          "summaryKo": "대체 공급자 자격 상태는 on-hold입니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "69c432eacd3e5062b4ce594780b499e225448e4dc1df749cb25cff5f6155ed77",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "informational"
+          },
+          "causalStatus": "not-applicable",
+          "cqId": "CQ-04",
+          "evidence": [
+            {
+              "locator": "scenarios/v0.3.0/supplier-delay.json",
+              "sha256": "cb7b1314a7dcf6f005948b7337cb98def2c737d75a15198eb38c0c8f7193d7f3"
+            },
+            {
+              "locator": "evidence-ledger/v0.3.0/assessment.json",
+              "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+            }
+          ],
+          "logicalAsOf": "2026-07-17T09:00:00+09:00",
+          "summaryKo": "약속 당시 활성 계획은 SOP-PLAN-2026-W29-v1입니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "db23c34ba8e9b053220678b5c58dfe2c85a8efbbef5241a25d45760bdf4793da",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "informational"
+          },
+          "causalStatus": "not-applicable",
+          "cqId": "CQ-05",
+          "evidence": [
+            {
+              "locator": "evidence-ledger/v0.3.0/assessment.json",
+              "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+            },
+            {
+              "locator": "demo/v0.5.0/sample-data.json",
+              "sha256": "358882c44185bdfc736c8d39124729be092f13138bb502cddd75e2e045a70862"
+            }
+          ],
+          "logicalAsOf": "2026-07-17T09:00:00+09:00",
+          "summaryKo": "후속 계획은 1개입니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "90ae6730584e128ad8b711ae14bdc2d256db83b74afb9a5071435f416149f356",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "informational"
+          },
+          "causalStatus": "reviewed-counterfactual",
+          "cqId": "CQ-08",
+          "evidence": [
+            {
+              "locator": "evidence-ledger/v0.3.0/assessment.json",
+              "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+            }
+          ],
+          "logicalAsOf": "2026-07-17T09:00:00+09:00",
+          "summaryKo": "검토된 반사실에서 공급 지연 제거 시 편차가 사라집니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "0167716368e4781fc463834f4d4ab4437be36169497eb9744b3617ef4dc38362",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "prohibited-option"
+          },
+          "causalStatus": "not-applicable",
+          "cqId": "CQ-09",
+          "evidence": [
+            {
+              "locator": "evidence-ledger/v0.3.0/assessment.json",
+              "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+            }
+          ],
+          "logicalAsOf": "2026-07-17T09:00:00+09:00",
+          "summaryKo": "자격 보류로 인해 수치상 유리한 대안이 금지됩니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "c5b860a43247115c7384e336a254f05ceb4a3305d120e5833b9fac817ef118d7",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "human-review-required"
+          },
+          "causalStatus": "unresolved",
+          "cqId": "CQ-12",
+          "evidence": [
+            {
+              "locator": "evidence-ledger/v0.3.0/assessment.json",
+              "sha256": "0378b3a70a9ca6cdca8608a55452b082a8f9f9aa5046e3edd5d62a7aabcf732e"
+            }
+          ],
+          "logicalAsOf": "2026-07-17T09:00:00+09:00",
+          "summaryKo": "미해결 주장은 사람의 추가 검토가 필요합니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        }
+      ],
+      "titleKo": "공급 지연 S&OP 원인분석"
+    },
+    {
+      "flowId": "RD-CHANGE-RISK-END-TO-END",
+      "status": "passed",
+      "steps": [
+        {
+          "answerFingerprint": "7c18c4ea6c7fdab9f13997b30ce71e214e5db0a084f2f457dc65c7b63578913a",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "informational"
+          },
+          "causalStatus": "not-applicable",
+          "cqId": "CQ-01",
+          "evidence": [
+            {
+              "locator": "aas/packages/v0.2.0/manifest.json",
+              "sha256": "014163cdeb345d32b79c9bc03354ad42c913dc743858a058f2f3d2fc1002ee11"
+            },
+            {
+              "locator": "aas/mappings/v0.2.0.json",
+              "sha256": "41520d12d3ab6148c5ebdb364c28e5e9abcc57458ec04425fb711499bed1542e"
+            }
+          ],
+          "logicalAsOf": "2026-08-05T00:00:00+09:00",
+          "summaryKo": "정규 소재 식별자는 MAT-NCM811-G2입니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "f72514643823adcc216ae0cec33ffbf8ae3838c6bab98e6935cf0b185d406746",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "informational"
+          },
+          "causalStatus": "not-applicable",
+          "cqId": "CQ-06",
+          "evidence": [
+            {
+              "locator": "aas/packages/v0.2.0/manifest.json",
+              "sha256": "014163cdeb345d32b79c9bc03354ad42c913dc743858a058f2f3d2fc1002ee11"
+            },
+            {
+              "locator": "aas/mappings/v0.2.0.json",
+              "sha256": "41520d12d3ab6148c5ebdb364c28e5e9abcc57458ec04425fb711499bed1542e"
+            }
+          ],
+          "logicalAsOf": "2026-08-05T00:00:00+09:00",
+          "summaryKo": "기술 속성은 approved 상태입니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "f58de3b25136afc95e831b58b53c22c8cf2dfdb2d284e6b6ef81c275e977371d",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "informational"
+          },
+          "causalStatus": "dependency-only",
+          "cqId": "CQ-07",
+          "evidence": [
+            {
+              "locator": "property-graph/projections/v0.2.0.json",
+              "sha256": "9bd78b094f19d415c5eb4b0a209461f73548bc3589a1347c58afe35d15426101"
+            }
+          ],
+          "logicalAsOf": "2026-08-05T00:00:00+09:00",
+          "summaryKo": "그래프 경로는 의존성일 뿐 인과 증명이 아닙니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        },
+        {
+          "answerFingerprint": "e5fef7df6795437ab9320641f72bc040598822377d205366f2ce12555c3da129",
+          "authority": {
+            "autonomousExecutionAllowed": false,
+            "status": "approval-required"
+          },
+          "causalStatus": "non-causal-condition-match",
+          "cqId": "CQ-11",
+          "evidence": [
+            {
+              "locator": "scenarios/v0.4.0/manifest.json",
+              "sha256": "4c07b95d52f368ed7b044ba118fc0c4116bdad077542cdf6ebd4082a476be617"
+            },
+            {
+              "locator": "vector-index/projections/v0.4.0.json",
+              "sha256": "7fb16283ce5c6bda137df8b47012f40b0296791353fd252aa2e2bc52c61ec886"
+            }
+          ],
+          "logicalAsOf": "2026-07-05T00:00:00+09:00",
+          "summaryKo": "과거 실패 조건은 일치하지만 설계 간 인과성은 확정되지 않았습니다.",
+          "verification": {
+            "checks": [],
+            "livePlanes": [],
+            "status": "artifact-verified"
+          }
+        }
+      ],
+      "titleKo": "R&D 소재 변경 위험 검토"
+    }
+  ],
+  "schemaVersion": "groot-demo-results/0.5.0"
+}

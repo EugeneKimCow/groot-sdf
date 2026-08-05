@@ -19,7 +19,7 @@ the resulting decision evidence.
 | Supplier and asset digital-twin exchange | AAS repository |
 | Canonical identity, scope, lineage, norms | TypeDB |
 | Network algorithms and visualization | Neo4j derived projection |
-| Document retrieval | Regenerable vector index |
+| Document retrieval | Reproducible pgvector derived projection |
 | Decisions, approvals, and action history | Evidence ledger |
 
 TypeDB is the authoritative semantic control plane. Neo4j and the vector index are
@@ -27,8 +27,8 @@ disposable projections, not competing sources of truth.
 
 ## Current milestone
 
-The v0.4 implementation now completes two replayable synthetic vertical slices on
-top of the v0.2 AAS baseline:
+The v0.5 implementation adds a governed query and demonstration layer over the two
+replayable synthetic vertical slices completed in v0.4:
 
 - v0.3 reproduces a 400-module S&OP OTIF deviation in PostgreSQL, stores governed
   RCA meaning and provenance in TypeDB, evaluates bounded local-model proposals, and
@@ -36,15 +36,22 @@ top of the v0.2 AAS baseline:
 - v0.4 answers CQ-11 for an R&D binder change using received master/build/experiment
   data, warehouse aggregates, a reproducible document vector, and an explicitly
   non-causal cross-design condition match;
+- v0.5 provides a fixed CQ-01 through CQ-12 catalog, allowlisted parameters, a
+  governed CLI and local HTTP API, and reproducible pgvector retrieval;
+- deterministic routing is the default, while the local LLM may propose only a
+  catalog ID through a strict untrusted intent contract;
+- two end-to-end demo flows cover S&OP RCA and R&D change risk with evidence,
+  live-plane verification, and no autonomous authority;
 - both slices preserve policy and human-authority boundaries;
 - release manifests content-address every replay input and derived release artifact;
 - the build-vs-buy assessment distinguishes measurements, official product
   documentation, estimates, and unrun evidence.
 
-Implementation and local verification are complete. Git tags and GitHub publication
-for v0.3.0 and v0.4.0 are still pending. All scenarios remain synthetic; nothing here
-is a live supplier, plant, customer, engineering, or vendor result. See
-[`v0.3.0`](docs/releases/v0.3.0.md) and [`v0.4.0`](docs/releases/v0.4.0.md).
+Implementation and local verification through v0.5 are complete. v0.4.0 is frozen by
+a local tag; remote publication and the v0.5 release publication remain pending. All
+scenarios remain synthetic; nothing here is a live supplier, plant, customer,
+engineering, or vendor result. See [`v0.3.0`](docs/releases/v0.3.0.md),
+[`v0.4.0`](docs/releases/v0.4.0.md), and [`v0.5.0`](docs/releases/v0.5.0.md).
 
 ## Quick start
 
@@ -98,6 +105,28 @@ an explicit database name and do not point it at data that must be retained.
 `make typedb-release-load` recreates only `TYPEDB_REPLAY_DB`, whose default is
 `groot_v0_4_replay`, and loads the AAS, v0.3, and v0.4 semantic projections in order.
 
+## Governed v0.5 query demo
+
+Prepare the synthetic operational, semantic, graph, and vector projections, then run
+the catalog and both end-to-end flows:
+
+```bash
+make infra-up
+make demo-prepare
+make test-query
+groot-query --live --cq CQ-11
+groot-query --live --llm-route \
+  --question "R&D 소재 변경이 과거 실패 조건을 다시 도입합니까?"
+groot-demo --live
+groot-query-api --live
+```
+
+The API accepts only a catalog ID or a natural-language question plus catalog-defined
+allowlisted parameters. It exposes no raw SQL, TypeQL, Cypher, or action endpoint.
+LLM routing is optional and never grants query-generation or operational authority.
+See [`QUERY_API.md`](docs/query/QUERY_API.md) and the
+[`v0.5 demo runbook`](docs/scenarios/V0_5_GOVERNED_QUERY_DEMO.md).
+
 ## Local LLM proposal service
 
 The v0.3 foundation uses Docker Model Runner's host-side `llama.cpp` engine with
@@ -120,7 +149,7 @@ pass parse, schema, read-only, scope, and fixture gates before activation. See
 [`docs/llm/LOCAL_SERVING.md`](docs/llm/LOCAL_SERVING.md) and
 [`ADR-004`](docs/adr/ADR-004-local-llm-serving.md).
 
-## Locked v0.3 and v0.4 scenarios
+## Locked scenarios and governed demonstrations
 
 The first v0.3 development fixture locks a synthetic 400-module OTIF deviation caused
 by an approved-supplier material delay. It includes exact product, plant, customer,
@@ -139,7 +168,9 @@ make test-release
 ```
 
 See [`V0_3_SOP_RCA.md`](docs/scenarios/V0_3_SOP_RCA.md) and
-[`V0_4_RD_CHANGE_RISK.md`](docs/scenarios/V0_4_RD_CHANGE_RISK.md).
+[`V0_4_RD_CHANGE_RISK.md`](docs/scenarios/V0_4_RD_CHANGE_RISK.md). The v0.5 demo data
+and expected results are versioned, content-addressed synthetic artifacts rather than
+new golden causal answers.
 
 ## Legacy synthetic source snapshot
 
@@ -157,7 +188,8 @@ are intentionally excluded.
 - **v0.1 — Typed Semantic Core:** released.
 - **v0.2 — AAS Interoperability:** released.
 - **v0.3 — S&OP RCA Agent:** implemented and locally verified; publication pending.
-- **v0.4 — R&D Agent and Build-vs-Buy:** implemented and locally verified; publication pending.
+- **v0.4 — R&D Agent and Build-vs-Buy:** locally tagged and verified; remote publication pending.
+- **v0.5 — Governed Query and Demonstration:** implemented and locally verified; release publication pending.
 
 ## Project map
 
@@ -175,9 +207,12 @@ groot-semantic-decision-fabric/
 ├── evidence-ledger/           # replayable decision evidence (v0.3+)
 ├── vector-index/              # reproducible document projection (v0.4+)
 ├── evaluations/               # reuse and build-vs-buy packages (v0.4+)
+├── demo/                      # versioned synthetic demonstration datasets and flows
+├── queries/                   # fixed competency-query catalogs (v0.5+)
 ├── releases/                  # content-addressed release manifests
 ├── scenarios/                 # immutable-manifest replay inputs (v0.3+)
 ├── docs/llm/                  # local model-serving runbook (v0.3+)
+├── docs/query/                # governed CLI/API contract (v0.5+)
 ├── docs/ontology/             # ontology engineering artifacts
 ├── docs/adr/                  # architecture decisions
 └── tests/                     # regression and trust-boundary tests
@@ -190,5 +225,6 @@ groot-semantic-decision-fabric/
 - High-volume facts remain in the warehouse; TypeDB owns identity, scope, lineage,
   rule versions, authority, and evidence links.
 - Candidate document assertions are not facts until grounded and approved.
+- Raw SQL, TypeQL, and Cypher are not accepted by the governed query interface.
 - Agent proposals cannot bypass deterministic policy and authority checks.
 - Every semantic change requires competency and regression tests.

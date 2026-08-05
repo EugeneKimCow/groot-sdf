@@ -262,6 +262,28 @@ class StructuredProposalTests(unittest.TestCase):
         self.assertEqual(proposal.hypotheses[0].evidence_locators, ("EVID-RECEIPT",))
         self.assertFalse(hasattr(proposal, "approve"))
 
+    def test_query_intent_proposal_has_no_raw_query_or_parameters(self) -> None:
+        payload = {
+            "cq_id": "CQ-11",
+            "rationale_ko": "소재 변경과 과거 실패 조건을 묻는 질문입니다.",
+        }
+        transport = FakeTransport(
+            completion(json.dumps(payload, ensure_ascii=False))
+        )
+        client = OpenAICompatibleLLMClient(LLMSettings(), transport)
+        questions = {
+            f"CQ-{number:02d}": f"질문 {number}" for number in range(1, 13)
+        }
+        proposal = client.propose_query_intent(
+            question="소재 변경의 과거 실패 위험은?",
+            catalog_questions=questions,
+        )
+        self.assertEqual(proposal.cq_id, "CQ-11")
+        self.assertFalse(hasattr(proposal, "query"))
+        self.assertFalse(hasattr(proposal, "parameters"))
+        request = transport.calls[0][2]
+        self.assertIn("Never generate SQL", request["messages"][0]["content"])
+
     def test_rca_proposal_cannot_invent_counterfactual_or_evidence(self) -> None:
         model_payload = {
             "scope_id": "deviation:DEV-001",

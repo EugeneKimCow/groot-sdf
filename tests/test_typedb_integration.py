@@ -30,6 +30,8 @@ from groot.scenario import load_locked_scenario
 from groot.typedb_rca import SopTypeDBRepository
 from groot.rd import load_rd_scenario
 from groot.typedb_rd import RdTypeDBRepository
+from groot.demo import load_demo_dataset
+from groot.typedb_demo import DemoTypeDBRepository
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -515,6 +517,57 @@ class TypeDBSchemaIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(len(decisions), 7)
         self.assertEqual({status for status, _ in decisions}, {"approval-required"})
+
+    def test_v0_5_demo_adds_unreviewed_scope_and_lineage_without_causality(self) -> None:
+        dataset = load_demo_dataset(PROJECT_ROOT)
+        manifest = PROJECT_ROOT / "demo/v0.5.0/manifest.json"
+        DemoTypeDBRepository(self.driver, self.database).ingest(
+            dataset,
+            manifest_sha256=sha256(manifest.read_bytes()).hexdigest(),
+        )
+        deviations = self._query_values(
+            """
+            match
+              $deviation isa deviation,
+                has status "unreviewed",
+                has rid $deviation_id;
+              $scope isa deviation-scope,
+                links (scoped-deviation: $deviation),
+                has period-code $period;
+            select $deviation_id, $period;
+            """,
+            "deviation_id",
+            "period",
+        )
+        self.assertEqual(
+            set(deviations),
+            {
+                ("DEV-SOP-DEMO-2026-W31-DOWNTIME", "2026-W31"),
+                ("DEV-SOP-DEMO-2026-W32-DEMAND-REVISION", "2026-W32"),
+            },
+        )
+        lineage = self._query_values(
+            """
+            match
+              $root isa plan, has rid "DEMO-PLAN-DEMAND-v1";
+              let $successor in plan-successors($root);
+              $successor has rid $successor_id;
+            select $successor_id;
+            """,
+            "successor_id",
+        )
+        self.assertEqual(lineage, [("DEMO-PLAN-DEMAND-v2",)])
+        causal = self._query_values(
+            """
+            match
+              $change isa engineering-change,
+                has rid "PLN-DEMO-2026-015";
+              $risk isa change-risk, links (assessed-change: $change);
+            select $risk;
+            """,
+            "risk",
+        )
+        self.assertEqual(causal, [])
 
     def test_generated_read_query_requires_all_bound_gates(self) -> None:
         query = 'match $material isa material, has rid "MAT-001";'

@@ -7,6 +7,11 @@ CQ-05, CQ-08 through CQ-10, and CQ-12 have a locked synthetic v0.3 baseline in
 answer in `tests/gold/v0.4.0-rd-change-risk.json`.
 Changing a locked expected answer requires an ADR and version bump.
 
+The v0.5 catalog in `queries/v0.5.0/catalog.json` binds every question below to a
+fixed application handler, required evidence planes, evidence artifacts, defaults,
+and allowlisted parameter values. The governed interface selects these handlers; it
+does not accept raw SQL, TypeQL, Cypher, or write/action requests.
+
 | ID | Question | Required planes |
 |---|---|---|
 | CQ-01 | Which PLM material, ERP item, QMS code, document mention, and AAS asset identify the same material? | TypeDB, mapping |
@@ -29,5 +34,7 @@ Changing a locked expected answer requires an ADR and version bump.
 - A stale AAS technical-property value must not silently override an approved internal specification.
 - A Neo4j path must not be labeled a root cause without an explicit causal assessment.
 - An LLM-generated write query must not execute through the read-only query path.
+- An API request containing raw SQL, TypeQL, or Cypher must fail closed before any
+  data-plane connection is used.
 - A historical condition match across different designs must not be promoted to a
   causal conclusion or an autonomous engineering change.

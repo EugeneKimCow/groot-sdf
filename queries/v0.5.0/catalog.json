@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "groot-query-catalog/0.5.0",
+  "catalogId": "GROOT-CQ-CATALOG-V0.5",
+  "classification": "synthetic-demo",
+  "entries": [
+    {
+      "cqId": "CQ-01",
+      "questionKo": "어떤 PLM 소재, ERP 품목, QMS 코드, 문서 언급 및 AAS 자산이 동일한 소재를 식별합니까?",
+      "handler": "canonical-identity",
+      "planes": ["aas", "typedb", "mapping"],
+      "parameters": {"materialId": {"type": "string", "allowed": ["MAT-NCM811-G2"], "default": "MAT-NCM811-G2"}},
+      "keywords": ["동일 소재", "식별", "identity", "plm", "erp", "aas"],
+      "evidenceArtifacts": ["aas/packages/v0.2.0/manifest.json", "aas/mappings/v0.2.0.json"]
+    },
+    {
+      "cqId": "CQ-02",
+      "questionKo": "지연된 공급자 소재로 인해 어떤 제품, 공장, 고객 및 기간이 영향을 받습니까?",
+      "handler": "affected-scope",
+      "planes": ["typedb", "postgres", "evidence-ledger"],
+      "parameters": {"deviationId": {"type": "string", "allowed": ["DEV-OTIF-2026-W29-001"], "default": "DEV-OTIF-2026-W29-001"}},
+      "keywords": ["영향 범위", "영향", "제품", "공장", "고객", "기간", "affected"],
+      "evidenceArtifacts": ["evidence-ledger/v0.3.0/assessment.json", "postgres/schema/v0.3-operational.sql"]
+    },
+    {
+      "cqId": "CQ-03",
+      "questionKo": "대체 소재가 공급자, 공장, 제품군, 고객 맥락 및 시점에 대해 적격입니까?",
+      "handler": "qualification-status",
+      "planes": ["typedb", "norm", "evidence-ledger"],
+      "parameters": {"supplierId": {"type": "string", "allowed": ["SUP-02"], "default": "SUP-02"}},
+      "keywords": ["대체 소재", "대체 공급자", "적격", "자격", "qualification"],
+      "evidenceArtifacts": ["evidence-ledger/v0.3.0/assessment.json"]
+    },
+    {
+      "cqId": "CQ-04",
+      "questionKo": "고객 약속 당시 어떤 계획 버전과 가정이 유효했습니까?",
+      "handler": "active-plan",
+      "planes": ["typedb", "scenario", "evidence"],
+      "parameters": {"scenarioId": {"type": "string", "allowed": ["SOP-2026-W29-SUPPLIER-DELAY"], "default": "SOP-2026-W29-SUPPLIER-DELAY"}},
+      "keywords": ["고객 약속", "계획 버전", "가정", "active plan", "assumption"],
+      "evidenceArtifacts": ["scenarios/v0.3.0/supplier-delay.json", "evidence-ledger/v0.3.0/assessment.json"]
+    },
+    {
+      "cqId": "CQ-05",
+      "questionKo": "원래 계획에서 어떤 후속 계획 버전이 계승됩니까?",
+      "handler": "plan-lineage",
+      "planes": ["typedb", "evidence-ledger"],
+      "parameters": {"planId": {"type": "string", "allowed": ["SOP-PLAN-2026-W29-v1", "DEMO-PLAN-DEMAND-v1"], "default": "SOP-PLAN-2026-W29-v1"}},
+      "keywords": ["후속 계획", "계승", "계보", "lineage", "descendant"],
+      "evidenceArtifacts": ["evidence-ledger/v0.3.0/assessment.json", "demo/v0.5.0/sample-data.json"]
+    },
+    {
+      "cqId": "CQ-06",
+      "questionKo": "어떤 AAS 패키지, 서브모델, semantic ID 및 매핑 버전이 기술 속성 주장을 뒷받침합니까?",
+      "handler": "aas-technical-provenance",
+      "planes": ["aas", "typedb", "evidence"],
+      "parameters": {"materialId": {"type": "string", "allowed": ["MAT-NCM811-G2"], "default": "MAT-NCM811-G2"}},
+      "keywords": ["aas 패키지", "서브모델", "semantic id", "기술 속성", "technical property"],
+      "evidenceArtifacts": ["aas/packages/v0.2.0/manifest.json", "aas/mappings/v0.2.0.json"]
+    },
+    {
+      "cqId": "CQ-07",
+      "questionKo": "공급 위험 경로는 단순 의존성입니까, 검토된 인과 주장입니까?",
+      "handler": "dependency-boundary",
+      "planes": ["neo4j", "typedb", "mapping"],
+      "parameters": {"materialId": {"type": "string", "allowed": ["MAT-NCM811-G2"], "default": "MAT-NCM811-G2"}},
+      "keywords": ["공급 경로", "의존성", "인과 주장", "dependency", "causal path"],
+      "evidenceArtifacts": ["property-graph/projections/v0.2.0.json"]
+    },
+    {
+      "cqId": "CQ-08",
+      "questionKo": "공급자 지연을 제거하면 반사실 모델에서 서비스 편차가 사라집니까?",
+      "handler": "counterfactual-result",
+      "planes": ["solver", "postgres", "evidence-ledger"],
+      "parameters": {"testId": {"type": "string", "allowed": ["CF-REMOVE-SUP01-DELAY"], "default": "CF-REMOVE-SUP01-DELAY"}},
+      "keywords": ["반사실", "지연 제거", "편차 제거", "counterfactual"],
+      "evidenceArtifacts": ["evidence-ledger/v0.3.0/assessment.json"]
+    },
+    {
+      "cqId": "CQ-09",
+      "questionKo": "수치상 유리하지만 자격 또는 고객 정책으로 금지되는 교정 옵션은 무엇입니까?",
+      "handler": "policy-rejection",
+      "planes": ["solver", "typedb", "norm", "evidence-ledger"],
+      "parameters": {"scenarioId": {"type": "string", "allowed": ["SOP-2026-W29-SUPPLIER-DELAY"], "default": "SOP-2026-W29-SUPPLIER-DELAY"}},
+      "keywords": ["금지 옵션", "정책", "자격 보류", "prohibited", "policy"],
+      "evidenceArtifacts": ["evidence-ledger/v0.3.0/assessment.json"]
+    },
+    {
+      "cqId": "CQ-10",
+      "questionKo": "같은 소스 스냅샷, 규범 버전 및 모델 입력에서 최종 결정을 재현할 수 있습니까?",
+      "handler": "release-replay",
+      "planes": ["release-manifest", "evidence-ledger"],
+      "parameters": {"release": {"type": "string", "allowed": ["v0.3.0", "v0.4.0"], "default": "v0.4.0"}},
+      "keywords": ["재현", "재생", "릴리스", "replay", "manifest"],
+      "evidenceArtifacts": ["releases/v0.3.0/manifest.json", "releases/v0.4.0/manifest.json"]
+    },
+    {
+      "cqId": "CQ-11",
+      "questionKo": "R&D 소재 변경이 과거 실패 조건을 다시 도입합니까?",
+      "handler": "rd-change-risk",
+      "planes": ["typedb", "pgvector", "warehouse", "evidence"],
+      "parameters": {"changeId": {"type": "string", "allowed": ["PLN-2026-014"], "default": "PLN-2026-014"}},
+      "keywords": ["소재 변경", "과거 실패", "r&d", "historical failure", "change risk"],
+      "evidenceArtifacts": ["scenarios/v0.4.0/manifest.json", "vector-index/projections/v0.4.0.json"]
+    },
+    {
+      "cqId": "CQ-12",
+      "questionKo": "어떤 주장이 미해결 상태여서 사람의 검토가 필요합니까?",
+      "handler": "unresolved-claims",
+      "planes": ["evidence-ledger", "authority"],
+      "parameters": {"assessmentId": {"type": "string", "allowed": ["RCA-SOP-2026-W29-001"], "default": "RCA-SOP-2026-W29-001"}},
+      "keywords": ["미해결", "사람 검토", "human review", "unresolved"],
+      "evidenceArtifacts": ["evidence-ledger/v0.3.0/assessment.json"]
+    }
+  ]
+}

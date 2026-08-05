@@ -55,7 +55,7 @@ class SparseVectorIndex:
         return sha256(self.canonical_json().encode("utf-8")).hexdigest()
 
     def search(self, query: str) -> tuple[SearchResult, ...]:
-        query_vector = _vectorize(query)
+        query_vector = vectorize_text(query)
         results = [
             SearchResult(
                 document_id=document["documentId"],
@@ -79,7 +79,9 @@ class SparseVectorIndex:
         )
 
 
-def _vectorize(text: str) -> list[float]:
+def vectorize_text(text: str) -> list[float]:
+    """Create the locked normalized 16-dimensional domain vector."""
+
     lowered = text.lower()
     counts = [lowered.count(term) for term in VOCABULARY]
     magnitude = math.sqrt(sum(count * count for count in counts))
@@ -109,7 +111,7 @@ def build_document_index(legacy_root: Path) -> SparseVectorIndex:
                 "documentId": document_id,
                 "locator": locator,
                 "sourceSha256": source["sha256"],
-                "vector": _vectorize(content),
+                "vector": vectorize_text(content),
             }
         )
     payload = {
